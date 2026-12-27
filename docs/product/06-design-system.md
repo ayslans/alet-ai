@@ -159,6 +159,7 @@ Entrega 3. Texto anterior, texto novo e evidências, com "Aprovar" e "Recusar". 
 Campo de tarefa com folhas empilhadas, visor de PDF e paginação numerada. A barra do percurso será mostrada e aprovada no design da Entrega 5.
 
 ## Textos da interface
+- O app se chama **Alet**, escrito assim. O nome fica em um único ponto de configuração.
 - Verbo que diz o que acontece: "Sincronizar pasta", "Baixar references.bib".
 - O mesmo nome do início ao fim da ação.
 - Erro informa o que houve e o que fazer.

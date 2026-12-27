@@ -1,5 +1,7 @@
 # 01. Visão
 
+**Alet** é um copiloto científico em LaTeX.
+
 ## Alinhamento inicial
 
 ### Qual problema o produto resolve

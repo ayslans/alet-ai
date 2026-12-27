@@ -4,7 +4,7 @@
 
 Hipótese, a confirmar nas conversas previstas em [02. Usuários](02-usuarios.md#como-validar).
 
-| Passo atual | Ferramenta usual | O que o copiloto oferece |
+| Passo atual | Ferramenta usual | O que o Alet oferece |
 |---|---|---|
 | Guardar PDFs | pasta do computador | a mesma pasta, sincronizada |
 | Montar o `.bib` | gerenciador ou edição manual | referências identificadas e conferidas |

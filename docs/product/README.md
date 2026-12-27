@@ -1,6 +1,6 @@
-# Documentação de produto do copiloto
+# Documentação de produto do Alet
 
-Documentação de UX, requisitos e arquitetura do copiloto científico em LaTeX. O nome do app ainda está em aberto; "Copiloto" é provisório.
+Documentação de UX, requisitos e arquitetura do Alet, o copiloto científico em LaTeX.
 
 | Documento | Responde a |
 |---|---|

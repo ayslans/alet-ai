@@ -1,4 +1,4 @@
-# Copiloto científico em LaTeX: design
+# Alet, copiloto científico em LaTeX: design
 
 Data: 2026-12-26. Revisão 3: estrutura de pastas do guia do usuário. Situação: aprovado em 2026-12-26.
 
@@ -12,7 +12,7 @@ Um app web em que o pesquisador reúne suas referências, escreve o artigo em La
 
 O motivo é acelerar a escrita sem perder a confiança em cada citação (leitura nossa, apresentada ao usuário e não corrigida).
 
-O copiloto substitui a ideia de usar o Open WebUI como front **[usuário]** e é construído neste repositório.
+O Alet substitui a ideia de usar o Open WebUI como front **[usuário]** e é construído neste repositório.
 
 ### Sucesso
 - A pessoa sincroniza a pasta e obtém um `references.bib` conferido, sem editar BibTeX à mão nos casos comuns.
@@ -409,4 +409,4 @@ Uma conta nova sincroniza uma pasta com PDFs, um `.bib` e uma nota; vê todos os
 
 ## 10. A cargo de quem constrói
 
-Nomes internos, organização de componentes, biblioteca do editor `.tex`, mecanismo de fila por pessoa, versões exatas (fixadas), algoritmo de normalização de títulos e detalhes visuais não definidos aqui. O nome do app está em aberto: use "Copiloto" em um único ponto de configuração.
+Nomes internos, organização de componentes, biblioteca do editor `.tex`, mecanismo de fila por pessoa, versões exatas (fixadas), algoritmo de normalização de títulos e detalhes visuais não definidos aqui. O app se chama **Alet** **[usuário]**; mantenha o nome em um único ponto de configuração.
