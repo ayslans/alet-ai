@@ -282,4 +282,4 @@ As issues são ligadas às histórias pelo código no título.
 - **Consensus:** os termos de uso precisam confirmar se cache e uso de uma chave por várias pessoas são permitidos. Decide RF68 a RF73, antes da Entrega 4.
 - **Figuras:** a exportação inclui figuras, mas o envio delas ao manuscrito ainda não foi definido. Decidir no design da Entrega 2.
 - **Página inicial:** a versão aprovada mostra escrita e Consensus, que chegam depois da Entrega 1, e RF10 só permite apresentar o que já está disponível. Decidir se ela estreia adaptada na Entrega 1 ou completa quando esses recursos existirem.
-- **Modo escuro:** os valores existem nas quatro aparências, mas Escuro e Sistema só aparecem no seletor após a aprovação das telas escuras.
+- **Modo escuro:** aprovado em 2026-12-26 nas quatro aparências. Escuro e Sistema aparecem no seletor, e Claro é o padrão.

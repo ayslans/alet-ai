@@ -219,7 +219,7 @@ Baseado nas referências visuais do usuário e nas telas aprovadas (Início, Man
 | `negative` | `#A83226` | `#FF9D92` | falha, texto removido |
 | `waiting` | `#855400` | `#F0B95A` | em andamento |
 
-O tema segue o sistema e pode ser trocado no menu do perfil. Os valores escuros são **[proposta]**: a Entrega 1 usa tokens desde o início, mas a troca de tema só é liberada depois que o usuário aprovar as telas escuras. Isso não bloqueia o restante da entrega. Texto cumpre contraste de 4,5:1, e contornos de controle, 3:1. Estado nunca depende só da cor: há sempre ícone ou palavra.
+O modo padrão é Claro, e a pessoa pode escolher Escuro ou Sistema em Perfil. As telas escuras foram aprovadas em 2026-12-26. Texto cumpre contraste de 4,5:1, e contornos de controle, 3:1. Estado nunca depende só da cor: há sempre ícone ou palavra.
 
 ### Tipografia
 - Títulos: Source Serif 4, peso 400, com itálico para ênfase. Interface: Inter, pesos 400, 500 e 600. Código: fonte monoespaçada do sistema.

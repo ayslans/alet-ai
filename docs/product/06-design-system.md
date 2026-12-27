@@ -2,7 +2,7 @@
 
 Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Aquelas telas definem conteúdo e fluxo; a linguagem visual vigente é a das [referências atuais](#referências-visuais), adotadas depois. A [página inicial](#página-inicial) já segue essa linguagem. Em caso de divergência, vale este documento.
 
-Tokens, estilos e exemplos prontos para uso estão em [`docs/design-system`](../design-system/README.md). O percurso completo pode ser visto no [protótipo navegável](https://alet-ai.netlify.app), que também permite avaliar o modo escuro.
+Tokens, estilos e exemplos prontos para uso estão em [`docs/design-system`](../design-system/README.md). O percurso completo pode ser visto no [protótipo navegável](https://alet-ai.netlify.app), nos modos claro e escuro.
 
 ## Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
@@ -104,7 +104,7 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 
 - Texto cumpre contraste de 4,5:1 nas quatro aparências. O contorno de campos e botões cumpre 3:1 nas quatro.
 - Estado nunca depende só da cor: há sempre ícone ou palavra.
-- O modo padrão é Claro. A pessoa pode escolher Escuro ou acompanhar o sistema. O escuro só é liberado após a aprovação das telas correspondentes.
+- O modo padrão é Claro. A pessoa pode escolher Escuro ou acompanhar o sistema. O escuro foi aprovado em 2026-12-26.
 
 ## Tipografia
 
@@ -234,7 +234,7 @@ Quando a resposta chega, a pilha se recolhe e continua disponível. Cada mudanç
 Entrega 3. Texto anterior, texto novo e evidências, com "Aprovar" e "Recusar". Adições e remoções têm sinal, além de cor. As evidências ficam visíveis sem clique.
 
 ### Área de trabalho do manuscrito
-**[proposta]**, em avaliação no protótipo. Ainda não altera requisitos nem entregas.
+Visual aprovado em 2026-12-26. Ainda não altera requisitos nem entregas.
 
 - **Painéis:** Sugestões e fontes, texto e PDF, com largura ajustável e guardada no navegador. Os três aparecem juntos a partir de 1700 px. Entre 1181 e 1699 px, Sugestões e PDF se alternam ao lado do texto, para preservar a linha de leitura. Até 1180 px, um painel por vez, em abas.
 - **Percurso:** Pesquisa, Escrita, Integridade, Revisão por pares, Revisão e Finalização. A integridade, conferida em 2.5 e 4.5, bloqueia citação sem suporte. Estrutura, integridade e parecer exigem uma lista de conferência; no parecer, a pessoa registra a própria avaliação antes de ver a do painel.
@@ -258,7 +258,7 @@ Entrega 1, em Perfil. Quatro opções com amostra, Suave, Relevo, Relevo puro e 
 | Vazio | não se aplica; sem escolha, vale Relevo |
 
 ### Painel de contraste
-Entrega 1. Dois painéis em uma moldura `panel` de 12 px: o claro explica, o escuro mostra o resultado. O escuro usa `night` e recebe os tokens do modo escuro da mesma aparência. Até 640 px, um fica sobre o outro. Ele não depende da liberação do modo escuro.
+Entrega 1. Dois painéis em uma moldura `panel` de 12 px: o claro explica, o escuro mostra o resultado. O escuro usa `night` e recebe os tokens do modo escuro da mesma aparência. Até 640 px, um fica sobre o outro.
 
 ### Barra de filtros
 Entrega 1. Título e ação principal na primeira linha; busca, filtros e exibição em lista ou grade na segunda.

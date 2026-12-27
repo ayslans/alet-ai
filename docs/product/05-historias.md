@@ -304,7 +304,7 @@ Implementar tokens, tipografia e os componentes da Entrega 1 descritos em [06. D
 - [ ] Um teste confere o contraste nas quatro aparências, em claro e escuro.
 - [ ] Nenhum componente testa qual aparência está ativa.
 - [ ] Pasta, linha de arquivo e progresso têm todos os estados descritos.
-- [ ] Os modos Escuro e Sistema só aparecem depois da aprovação das telas.
+- [ ] Os modos Claro, Escuro e Sistema estão disponíveis, com Claro como padrão.
 
 ### TEC04: Criar o banco de contas, arquivos e referências
 - **Área:** dados

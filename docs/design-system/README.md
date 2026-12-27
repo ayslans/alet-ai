@@ -65,7 +65,7 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro us
 - Contorno de campo em `control-line` e de botão em `button-line`. `line` é só decorativa.
 - `graphite` representa a pasta da pessoa. `consensus` representa o Consensus e não tem outro uso.
 - `positive`, `negative` e `waiting` acompanham sempre um ícone ou uma palavra.
-- O modo escuro está definido nas quatro aparências, mas **aguarda aprovação**. Não o ofereça no produto até lá.
+- O modo escuro está definido nas quatro aparências, e foi aprovado em 2026-12-26. O modo Claro continua como padrão.
 
 ## Tipografia
 
