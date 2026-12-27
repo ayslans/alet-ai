@@ -25,6 +25,11 @@ Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26
 | `positive` | `#176A43` | `#7FD6A8` | disponível, texto adicionado |
 | `negative` | `#A83226` | `#FF9D92` | falha, texto removido |
 | `waiting` | `#855400` | `#F0B95A` | em andamento |
+| `on-ink` | `#FFFFFF` | `#161616` | texto sobre `ink` e `graphite` |
+| `folder-back` | `#3F3F3F` | `#6E6E6E` | parte de trás da pasta |
+| `consensus-soft` | `#E8EDFC` | `#232B4A` | fundo da etiqueta Consensus |
+| `positive-soft` | `#E4F3EA` | `#1B3326` | fundo do texto adicionado |
+| `negative-soft` | `#FBE9E6` | `#3E211D` | fundo do texto removido |
 
 - Texto cumpre contraste de 4,5:1, e contornos de controle, 3:1.
 - Estado nunca depende só da cor: há sempre ícone ou palavra.
