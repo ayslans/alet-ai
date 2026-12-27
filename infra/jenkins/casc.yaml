@@ -32,7 +32,7 @@ jobs:
           cpsScm {
             scm {
               git {
-                remote { url('${JENKINS_REPO_URL:-https://github.com/ayslans/vtx-rag-agents-airflow.git}') }
+                remote { url('${JENKINS_REPO_URL:-https://github.com/ayslans/alet-ai.git}') }
                 branch('*/${JENKINS_BRANCH:-main}')
               }
             }

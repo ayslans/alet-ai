@@ -1,7 +1,7 @@
-# vtx-rag-agents-airflow
+# alet-ai
 
-[![CI main](https://img.shields.io/github/actions/workflow/status/ayslans/vtx-rag-agents-airflow/ci.yml?branch=main&event=push&label=CI%20main&logo=githubactions&logoColor=white)](https://github.com/ayslans/vtx-rag-agents-airflow/actions/workflows/ci.yml?query=branch%3Amain)
-[![PR checks](https://img.shields.io/github/actions/workflow/status/ayslans/vtx-rag-agents-airflow/ci.yml?event=pull_request&label=PR%20checks&logo=github&logoColor=white)](https://github.com/ayslans/vtx-rag-agents-airflow/actions/workflows/ci.yml?query=event%3Apull_request)
+[![CI main](https://img.shields.io/github/actions/workflow/status/ayslans/alet-ai/ci.yml?branch=main&event=push&label=CI%20main&logo=githubactions&logoColor=white)](https://github.com/ayslans/alet-ai/actions/workflows/ci.yml?query=branch%3Amain)
+[![PR checks](https://img.shields.io/github/actions/workflow/status/ayslans/alet-ai/ci.yml?event=pull_request&label=PR%20checks&logo=github&logoColor=white)](https://github.com/ayslans/alet-ai/actions/workflows/ci.yml?query=event%3Apull_request)
 ![License](https://img.shields.io/badge/License-MIT-green.svg)
 
 **API & agent**
@@ -124,8 +124,8 @@ The two planes deploy independently and only meet in PostgreSQL. Airflow owns ba
 **Prerequisites:** Docker with Compose v2, `make`, Python 3.11+ and a POSIX shell (Linux, macOS or WSL).
 
 ```bash
-git clone https://github.com/ayslans/vtx-rag-agents-airflow.git
-cd vtx-rag-agents-airflow
+git clone https://github.com/ayslans/alet-ai.git
+cd alet-ai
 
 make env          # creates .env and generates all local secrets; then set OPENAI_API_KEY
 make build up     # builds images and starts the stack

@@ -232,7 +232,7 @@ services:
       # Sem :? aqui: o profile ci e opcional; o entrypoint da imagem falha se a senha faltar.
       JENKINS_ADMIN_PASSWORD: ${JENKINS_ADMIN_PASSWORD:-}
       JENKINS_PORT: ${JENKINS_PORT:-8090}
-      JENKINS_REPO_URL: ${JENKINS_REPO_URL:-https://github.com/ayslans/vtx-rag-agents-airflow.git}
+      JENKINS_REPO_URL: ${JENKINS_REPO_URL:-https://github.com/ayslans/alet-ai.git}
       JENKINS_BRANCH: ${JENKINS_BRANCH:-main}
     group_add:
       - "${DOCKER_GID:-999}"
