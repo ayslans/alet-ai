@@ -4,7 +4,7 @@
 
 | Arquivo | Conteúdo |
 |---|---|
-| [`tokens.json`](tokens.json) | cores, tipografia, espaços, raios e sombras nas seis combinações de tema |
+| [`tokens.json`](tokens.json) | cores, tipografia, espaços, raios e sombras nas oito combinações de tema |
 | [`alet.css`](alet.css) | os mesmos tokens como variáveis CSS, com as classes dos componentes |
 | [`components/`](components) | descrição e exemplo de cada componente |
 | [`LICENSE-icons.txt`](LICENSE-icons.txt) | licença Apache 2.0 dos ícones Onyx |
@@ -18,18 +18,19 @@ O Alet é um copiloto científico em LaTeX. A interface é neutra, serena e pró
 
 1. **A cor informa.** Superfícies em cinza; cor só para origem e estado.
 2. **A origem está sempre visível.** Toda evidência traz `EtiquetaOrigem`, fonte e página.
-3. **Uma ação principal por tela**, em `ink`.
+3. **Uma ação principal por tela**, em `accent`.
 4. **O movimento responde a uma ação** ou mostra progresso real.
 
 ## Aparências
 
-Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usam os mesmos componentes, textos e medidas; mudam só superfície, sombra, contorno e raio.
+Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro usam os mesmos componentes, textos e medidas; mudam só superfície, sombra, contorno e raio. Vintage muda também as cores e a letra dos títulos.
 
 | Aparência | Raios | Profundidade | Característica |
 |---|---|---|---|
 | Suave | 14, 24 e 36 px | 6 px | `card` mais clara que `canvas`, sombra leve |
 | Relevo (padrão) | 16, 28 e 40 px | 9 px | superfície única, com contorno fino nos controles |
 | Relevo puro | 18, 32 e 44 px | 10 px | superfície única, só luz e sombra |
+| Vintage | 12, 16 e 20 px | 6 px | creme, tinta espresso, `accent` verde-petróleo e títulos em Newsreader |
 
 - O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
 - O que se toca é elevado, com `shadow-raise`. O que agrupa usa `shadow-raise-lg`. O que recebe conteúdo ou está selecionado é rebaixado, com `shadow-inset`.
@@ -40,7 +41,7 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usa
 
 ## Composição
 
-- Base em preto, branco e cinza. O impacto vem do contraste entre um painel claro e um escuro, não de cor.
+- Base em preto, branco e cinza; em Vintage, creme e espresso. O impacto vem do contraste entre um painel claro e um escuro, não de cor.
 - Um `PainelContraste` por tela, no que a pessoa precisa ver primeiro.
 - Organize páginas de apresentação em blocos arredondados de tamanhos diferentes, com `space-12` entre eles.
 - Ilustre com desenho de linha fina, ligado ao assunto: folhas, fios, trechos e páginas.
@@ -63,7 +64,7 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usa
 - Contorno de campo em `control-line` e de botão em `button-line`. `line` é só decorativa.
 - `graphite` representa a pasta da pessoa. `consensus` representa o Consensus e não tem outro uso.
 - `positive`, `negative` e `waiting` acompanham sempre um ícone ou uma palavra.
-- O modo escuro está definido nas três aparências, mas **aguarda aprovação**. Não o ofereça no produto até lá.
+- O modo escuro está definido nas quatro aparências, mas **aguarda aprovação**. Não o ofereça no produto até lá.
 
 ## Tipografia
 
@@ -134,7 +135,7 @@ Os ícones seguem a licença [Apache 2.0](https://www.apache.org/licenses/LICENS
 | [Paginacao](components/Paginacao/README.md) | Paginação numerada para listas longas de arquivos e referências. |
 | [PainelContraste](components/PainelContraste/README.md) | Dois painéis em uma moldura: o claro explica, o escuro mostra o resultado. |
 | [Pasta](components/Pasta/README.md) | Pasta do acervo, que se abre e mostra as folhas ao passar o mouse ou receber foco. |
-| [SeletorAparencia](components/SeletorAparencia/README.md) | Permite que cada pessoa escolha a aparência do Alet: Suave, Relevo ou Relevo puro. |
+| [SeletorAparencia](components/SeletorAparencia/README.md) | Permite que cada pessoa escolha a aparência do Alet: Suave, Relevo, Relevo puro ou Vintage. |
 | [Sincronizacao](components/Sincronizacao/README.md) | Área de sincronização, com progresso integrado e contagem real. |
 
 Os dados nos exemplos são fictícios.

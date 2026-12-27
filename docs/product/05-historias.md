@@ -78,7 +78,7 @@ Como pesquisador, quero ver no Início o próximo passo, para começar sem procu
 - **Requisitos:** RF96
 - **Prioridade:** média
 
-Como pesquisador, quero escolher entre Suave, Relevo e Relevo puro, para trabalhar com o visual mais confortável para mim.
+Como pesquisador, quero escolher entre Suave, Relevo, Relevo puro e Vintage, para trabalhar com o visual mais confortável para mim.
 
 **Critérios de aceitação**
 - [ ] Perfil mostra as três opções, com amostra de cada uma, e a atual identificada.
@@ -301,7 +301,7 @@ Implementar tokens, tipografia e os componentes da Entrega 1 descritos em [06. D
 
 **Critérios de aceitação**
 - [ ] Cores, espaços e raios vêm dos tokens.
-- [ ] Um teste confere o contraste nas três aparências, em claro e escuro.
+- [ ] Um teste confere o contraste nas quatro aparências, em claro e escuro.
 - [ ] Nenhum componente testa qual aparência está ativa.
 - [ ] Pasta, linha de arquivo e progresso têm todos os estados descritos.
 - [ ] Os modos Escuro e Sistema só aparecem depois da aprovação das telas.

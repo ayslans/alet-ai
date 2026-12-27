@@ -194,7 +194,7 @@ Diferenças em relação ao guia, com o motivo:
 
 Baseado nas referências visuais do usuário e nas telas aprovadas (Início, Manuscrito, Conhecimento e Celular), guardadas em [`assets/2026-12-26-copilot-screens.html`](assets/2026-12-26-copilot-screens.html). Elas definem o layout; nomes, números e citações ali são fictícios. A página inicial, aprovada depois, está em [`assets/2026-12-26-alet-home.html`](assets/2026-12-26-alet-home.html). Onde divergirem deste documento, vale o documento.
 
-> **Atualização:** a pessoa passou a escolher entre três aparências, Suave, Relevo e Relevo puro. Cores, raios, sombras e altura de botão vigentes estão em [06. Design system](../../product/06-design-system.md), que prevalece sobre os valores abaixo.
+> **Atualização:** a pessoa passou a escolher entre quatro aparências, Suave, Relevo, Relevo puro e Vintage. Cores, raios, sombras e altura de botão vigentes estão em [06. Design system](../../product/06-design-system.md), que prevalece sobre os valores abaixo.
 
 ### Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.

@@ -83,7 +83,7 @@ erDiagram
         text email UK
         text password_hash
         bool must_change_password
-        text appearance "suave, relevo ou puro"
+        text appearance "suave, relevo, puro ou vintage"
         text color_mode "sistema, claro ou escuro"
     }
     sessions {

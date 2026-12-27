@@ -1,8 +1,8 @@
 # SeletorAparencia
 
-Permite que cada pessoa escolha a aparência do Alet: Suave, Relevo ou Relevo puro.
+Permite que cada pessoa escolha a aparência do Alet: Suave, Relevo, Relevo puro ou Vintage.
 
-- Fica em Perfil, com três opções e uma amostra de cada.
+- Fica em Perfil, com quatro opções e uma amostra de cada.
 - A mudança aparece na hora, sem botão de salvar, e acompanha a conta.
 - O padrão é Relevo.
 - Relevo puro traz o aviso "Contornos mais discretos".

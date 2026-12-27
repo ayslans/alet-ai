@@ -49,7 +49,7 @@ Os requisitos da Entrega 1 estão fechados. Os das Entregas 2 a 7 expressam a di
 | RF09 | O sistema deve mostrar no Início a ação "Escolher pasta" quando não houver pasta e a quantidade de referências quando houver. |
 | RF10 | O sistema deve apresentar somente recursos já disponíveis. |
 | RF11 | O sistema deve informar, em Conhecimento, que quem administra o serviço consegue ler trechos e que os trechos são processados pela OpenAI. |
-| RF96 | O sistema deve permitir que cada pessoa escolha a aparência, entre Suave, Relevo e Relevo puro, e o modo, entre Sistema, Claro e Escuro, e manter a escolha na conta. |
+| RF96 | O sistema deve permitir que cada pessoa escolha a aparência, entre Suave, Relevo, Relevo puro e Vintage, e o modo, entre Sistema, Claro e Escuro, e manter a escolha na conta. |
 | RF97 | O sistema deve apresentar, antes da entrada, uma página inicial com demonstração interativa de dados fictícios, sem exigir conta. |
 | RF98 | O sistema deve oferecer a página inicial em português do Brasil e em inglês. |
 
@@ -282,4 +282,4 @@ As issues são ligadas às histórias pelo código no título.
 - **Consensus:** os termos de uso precisam confirmar se cache e uso de uma chave por várias pessoas são permitidos. Decide RF68 a RF73, antes da Entrega 4.
 - **Figuras:** a exportação inclui figuras, mas o envio delas ao manuscrito ainda não foi definido. Decidir no design da Entrega 2.
 - **Página inicial:** a versão aprovada mostra escrita e Consensus, que chegam depois da Entrega 1, e RF10 só permite apresentar o que já está disponível. Decidir se ela estreia adaptada na Entrega 1 ou completa quando esses recursos existirem.
-- **Modo escuro:** os valores existem nas três aparências, mas Escuro e Sistema só aparecem no seletor após a aprovação das telas escuras.
+- **Modo escuro:** os valores existem nas quatro aparências, mas Escuro e Sistema só aparecem no seletor após a aprovação das telas escuras.

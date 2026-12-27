@@ -44,13 +44,14 @@ Aprovada em 2026-12-26 e guardada em [`2026-12-26-alet-home.html`](../superpower
 O protótipo carrega as fontes do Google; no app, elas são servidas localmente, como pede RNF16.
 
 ## Aparências
-Cada pessoa escolhe a aparência em Perfil. As três usam os mesmos componentes, textos e medidas; mudam superfície, sombra, contorno e raio.
+Cada pessoa escolhe a aparência em Perfil. As quatro usam os mesmos componentes, textos e medidas; mudam superfície, sombra, contorno e raio.
 
 | Aparência | Raios (controle, cartão, janela) | Profundidade | Característica |
 |---|---|---|---|
 | Suave | 14, 24, 36 | 6 | `card` mais clara que `canvas`, sombra leve |
 | Relevo (padrão) | 16, 28, 40 | 9 | superfície única, com contorno fino nos controles |
 | Relevo puro | 18, 32, 44 | 10 | superfície única, só luz e sombra |
+| Vintage | 12, 16, 20 | 6 | creme, títulos em Newsreader e destaque verde-petróleo |
 
 - O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
 - O que se toca é elevado; o que recebe conteúdo ou está selecionado é rebaixado. A luz vem do alto, à esquerda.
@@ -103,7 +104,7 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 | `control-line` | igual a Relevo | igual a Relevo | transparente |
 | `button-line` | transparente | transparente | transparente |
 
-- Texto cumpre contraste de 4,5:1 nas três aparências. O contorno de campos cumpre 3:1 em Suave e Relevo.
+- Texto cumpre contraste de 4,5:1 nas quatro aparências. O contorno de campos cumpre 3:1 em Suave, Relevo e Vintage.
 - Estado nunca depende só da cor: há sempre ícone ou palavra.
 - O modo claro ou escuro segue o sistema até a pessoa escolher. O escuro só é liberado após a aprovação das telas correspondentes.
 
@@ -234,8 +235,18 @@ Quando a resposta chega, a pilha se recolhe e continua disponível. Cada mudanç
 ### Cartão de proposta
 Entrega 3. Texto anterior, texto novo e evidências, com "Aprovar" e "Recusar". Adições e remoções têm sinal, além de cor. As evidências ficam visíveis sem clique.
 
+### Área de trabalho do manuscrito
+**[proposta]**, em avaliação no protótipo. Ainda não altera requisitos nem entregas.
+
+- **Painéis:** Coautor e fontes, texto e PDF, com largura ajustável e guardada no navegador. Coautor e PDF podem ser ocultados. Até 1180 px, um painel por vez, em abas.
+- **Percurso:** Pesquisa, Escrita, Integridade, Revisão por pares, Revisão e Finalização. A integridade bloqueia citação sem suporte, e a passagem de etapa depende de aprovação humana.
+- **Comandos:** Ctrl K abre a lista, Ctrl S compila, Ctrl Enter aceita o próximo trecho e Ctrl ponto alterna o modo foco. No Mac, a tecla é ⌘.
+- **Citação:** no texto, no LaTeX ou no PDF, abre os dados da fonte, o trecho e o resultado da auditoria.
+- **Propostas:** cada trecho pode ser aceito, editado, rejeitado ou desfeito. A edição recusa referência que não esteja confirmada.
+- **Custo:** busca ampla no Consensus e revisão por pares pedem confirmação antes de começar.
+
 ### Seletor de aparência
-Entrega 1, em Perfil. Três opções com amostra, Suave, Relevo e Relevo puro, e o modo: Sistema, Claro ou Escuro.
+Entrega 1, em Perfil. Quatro opções com amostra, Suave, Relevo, Relevo puro e Vintage, e o modo: Sistema, Claro ou Escuro.
 
 | Estado | Aparência e comportamento |
 |---|---|
