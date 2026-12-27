@@ -1,6 +1,6 @@
 # 06. Design system
 
-Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Em caso de divergência, vale este documento.
+Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. As aparências foram acrescentadas depois delas. Em caso de divergência, vale este documento.
 
 ## Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
@@ -8,32 +8,68 @@ Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26
 3. Uma ação principal por tela.
 4. O movimento responde a uma ação ou mostra progresso real.
 
+## Aparências
+Cada pessoa escolhe a aparência em Perfil. As três usam os mesmos componentes, textos e medidas; mudam superfície, sombra, contorno e raio.
+
+| Aparência | Raios (controle, cartão, janela) | Profundidade | Característica |
+|---|---|---|---|
+| Suave | 14, 24, 36 | 6 | `card` mais clara que `canvas`, sombra leve |
+| Relevo (padrão) | 16, 28, 40 | 9 | superfície única, com contorno fino nos controles |
+| Relevo puro | 18, 32, 44 | 10 | superfície única, só luz e sombra |
+
+- O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
+- O que se toca é elevado; o que recebe conteúdo ou está selecionado é rebaixado. A luz vem do alto, à esquerda.
+- Manuscrito e PDF ficam em `panel`, sem relevo, em qualquer aparência.
+- Relevo puro fica abaixo de 3:1 no contorno dos controles. É uma escolha da pessoa, nunca o padrão, e o seletor informa "Contornos mais discretos". Quando o sistema pede mais contraste, o contorno volta.
+- Componentes usam tokens e nunca testam qual aparência está ativa.
+
+| Token de sombra | Composição, com profundidade `d` | Uso |
+|---|---|---|
+| `shadow-raise` | deslocamento 0,6 d, desfoque 1,4 d | botões, etiquetas, aba atual |
+| `shadow-raise-lg` | deslocamento d, desfoque 2,4 d | cartões, pastas, tabelas, janelas |
+| `shadow-inset` | interna, deslocamento 0,4 d, desfoque 0,9 d | campos, progresso, item atual, pressionado |
+
+Cada sombra tem um par: luz acima, à esquerda (`#FFFFFF` no claro, `#343434` no escuro), e sombra abaixo, à direita (`#BCBCBC` e `#0D0D0D`; em Suave, `#CFCFCF` e `#101010`).
+
 ## Cores
+Valores de Relevo. As diferenças das outras aparências estão na tabela seguinte.
 
 | Token | Claro | Escuro | Uso |
 |---|---|---|---|
-| `canvas` | `#ECECEC` | `#161616` | fundo |
-| `panel` | `#FAFAFA` | `#1E1E1E` | áreas de trabalho |
-| `card` | `#FFFFFF` | `#262626` | superfícies |
+| `canvas` | `#E8E8E8` | `#222222` | fundo e base do relevo |
+| `panel` | `#FAFAFA` | `#1E1E1E` | leitura longa: manuscrito e PDF |
+| `card` | `#E8E8E8` | `#222222` | cartões, tabelas e janelas |
+| `field` | `#E8E8E8` | `#222222` | fundo de campos |
 | `ink` | `#141414` | `#F2F2F2` | texto e botão principal |
-| `text-2` | `#5C5C5C` | `#B4B4B4` | texto secundário |
-| `line` | `#E0E0E0` | `#3A3A3A` | divisórias decorativas |
-| `control` | `#767676` | `#8C8C8C` | contorno de campos e controles |
-| `soft` | `#EFEFEF` | `#303030` | seleção e botão secundário |
+| `text-2` | `#555555` | `#B4B4B4` | texto secundário |
+| `line` | `#D6D6D6` | `#3A3A3A` | divisórias decorativas |
+| `control` | `#767676` | `#8C8C8C` | contorno de referência |
+| `control-line` | `#767676` | `#8C8C8C` | contorno de campos, abas e progresso |
+| `button-line` | `#767676` | `#8C8C8C` | contorno do botão secundário |
+| `soft` | `#E8E8E8` | `#222222` | seleção e botão secundário |
 | `graphite` | `#5F5F5F` | `#A3A3A3` | pastas e fonte local |
 | `consensus` | `#2F55D4` | `#9DB2FF` | fonte Consensus |
 | `positive` | `#176A43` | `#7FD6A8` | disponível, texto adicionado |
 | `negative` | `#A83226` | `#FF9D92` | falha, texto removido |
-| `waiting` | `#855400` | `#F0B95A` | em andamento |
+| `waiting` | `#7D4E00` | `#F0B95A` | em andamento |
 | `on-ink` | `#FFFFFF` | `#161616` | texto sobre `ink` e `graphite` |
 | `folder-back` | `#3F3F3F` | `#6E6E6E` | parte de trás da pasta |
 | `consensus-soft` | `#E8EDFC` | `#232B4A` | fundo da etiqueta Consensus |
 | `positive-soft` | `#E4F3EA` | `#1B3326` | fundo do texto adicionado |
 | `negative-soft` | `#FBE9E6` | `#3E211D` | fundo do texto removido |
 
-- Texto cumpre contraste de 4,5:1, e contornos de controle, 3:1.
+| Token | Suave, claro | Suave, escuro | Relevo puro |
+|---|---|---|---|
+| `canvas` | `#E8E8E8` | `#1C1C1C` | igual a Relevo |
+| `card` | `#F4F4F4` | `#262626` | igual a Relevo |
+| `field` | `#FAFAFA` | `#202020` | igual a Relevo |
+| `soft` | `#ECECEC` | `#303030` | igual a Relevo |
+| `control-line` | igual a Relevo | igual a Relevo | transparente |
+| `button-line` | transparente | transparente | transparente |
+
+- Texto cumpre contraste de 4,5:1 nas três aparências. O contorno de campos cumpre 3:1 em Suave e Relevo.
 - Estado nunca depende só da cor: há sempre ícone ou palavra.
-- O tema segue o sistema. O escuro só é liberado após a aprovação das telas correspondentes.
+- O modo claro ou escuro segue o sistema até a pessoa escolher. O escuro só é liberado após a aprovação das telas correspondentes.
 
 ## Tipografia
 
@@ -47,8 +83,8 @@ Escala em px: 12, 14, 16, 20, 24, 32 e 56. Interface em 14, leitura em 16, nunca
 
 ## Medidas
 - **Espaços:** 4, 8, 12, 16, 24, 32, 48 e 72.
-- **Raios:** 8 em controles, 16 em cartões, 24 em janelas. Em elementos encaixados, o raio externo é o interno mais o espaçamento.
-- **Botões:** 36 de altura, 44 em tela de toque. Só texto: 16 de cada lado. Com ícone à esquerda: 12 à esquerda e 16 à direita, com 4 entre ícone e texto. Com ícone à direita, o inverso.
+- **Raios:** conforme a [aparência](#aparências). Em elementos encaixados, o raio externo é o interno mais o espaçamento.
+- **Botões:** 40 de altura, 44 em tela de toque. Só texto: 16 de cada lado. Com ícone à esquerda: 12 à esquerda e 16 à direita, com 4 entre ícone e texto. Com ícone à direita, o inverso.
 - **Botão circular:** 40 no computador e 52 na barra do celular, com ícone de 24.
 - **Barra do celular:** 72 de altura, até cinco colunas iguais, ícone de 24 e texto de 12.
 
@@ -159,6 +195,17 @@ Quando a resposta chega, a pilha se recolhe e continua disponível. Cada mudanç
 
 ### Cartão de proposta
 Entrega 3. Texto anterior, texto novo e evidências, com "Aprovar" e "Recusar". Adições e remoções têm sinal, além de cor. As evidências ficam visíveis sem clique.
+
+### Seletor de aparência
+Entrega 1, em Perfil. Três opções com amostra, Suave, Relevo e Relevo puro, e o modo: Sistema, Claro ou Escuro.
+
+| Estado | Aparência e comportamento |
+|---|---|
+| Normal | opção atual com contorno forte e sinal de confirmação |
+| Foco | contorno visível; as setas trocam de opção |
+| Carregando | a mudança aparece na hora e é guardada em seguida |
+| Erro | a escolha vale nesta sessão, com "Não foi possível guardar. Tentar de novo" |
+| Vazio | não se aplica; sem escolha, vale Relevo |
 
 ### Demais componentes
 Campo de tarefa com folhas empilhadas, visor de PDF e paginação numerada. A barra do percurso será mostrada e aprovada no design da Entrega 5.

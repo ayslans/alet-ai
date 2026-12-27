@@ -194,6 +194,8 @@ Diferenças em relação ao guia, com o motivo:
 
 Baseado nas referências visuais do usuário e nas telas aprovadas (Início, Manuscrito, Conhecimento e Celular), guardadas em [`assets/2026-12-26-copilot-screens.html`](assets/2026-12-26-copilot-screens.html). Elas definem o layout; nomes, números e citações ali são fictícios. Onde divergirem deste documento, vale o documento.
 
+> **Atualização:** a pessoa passou a escolher entre três aparências, Suave, Relevo e Relevo puro. Cores, raios, sombras e altura de botão vigentes estão em [06. Design system](../../product/06-design-system.md), que prevalece sobre os valores abaixo.
+
 ### Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
 2. A origem de cada informação está sempre visível.

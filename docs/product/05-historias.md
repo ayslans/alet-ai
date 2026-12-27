@@ -73,6 +73,21 @@ Como pesquisador, quero ver no Início o próximo passo, para começar sem procu
 - [ ] Com pasta, aparecem a quantidade de referências e quantas pedem conferência.
 - [ ] Nenhum recurso de entregas futuras aparece, nem desativado.
 
+### HU45: Escolher a aparência
+- **Perfil:** Pesquisador
+- **Requisitos:** RF96
+- **Prioridade:** média
+
+Como pesquisador, quero escolher entre Suave, Relevo e Relevo puro, para trabalhar com o visual mais confortável para mim.
+
+**Critérios de aceitação**
+- [ ] Perfil mostra as três opções, com amostra de cada uma, e a atual identificada.
+- [ ] A mudança aparece na hora e permanece ao entrar em outro computador.
+- [ ] Sem escolha, vale Relevo.
+- [ ] A página abre já na aparência escolhida, sem trocar depois de carregada.
+- [ ] Relevo puro informa "Contornos mais discretos", e o contorno volta quando o sistema pede mais contraste.
+- [ ] A escolha funciona por teclado e é anunciada a leitores de tela.
+
 ### HU06: Escolher a pasta de referências
 - **Perfil:** Pesquisador
 - **Requisitos:** RF11, RF12, RF13, RF14
@@ -270,9 +285,10 @@ Implementar tokens, tipografia e os componentes da Entrega 1 descritos em [06. D
 
 **Critérios de aceitação**
 - [ ] Cores, espaços e raios vêm dos tokens.
-- [ ] Um teste confere o contraste nos dois temas.
+- [ ] Um teste confere o contraste nas três aparências, em claro e escuro.
+- [ ] Nenhum componente testa qual aparência está ativa.
 - [ ] Pasta, linha de arquivo e progresso têm todos os estados descritos.
-- [ ] A troca para o tema escuro só aparece depois da aprovação das telas.
+- [ ] Os modos Escuro e Sistema só aparecem depois da aprovação das telas.
 
 ### TEC04: Criar o banco de contas, arquivos e referências
 - **Área:** dados

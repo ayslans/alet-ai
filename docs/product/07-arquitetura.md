@@ -83,6 +83,8 @@ erDiagram
         text email UK
         text password_hash
         bool must_change_password
+        text appearance "suave, relevo ou puro"
+        text color_mode "sistema, claro ou escuro"
     }
     sessions {
         text token_hash PK
@@ -169,6 +171,7 @@ Sob `/v1`, com sessão. O tenant vem da conta, e `X-Tenant-ID` é ignorado nesta
 | Rota | Função |
 |---|---|
 | `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `POST /auth/password` | conta |
+| `PATCH /auth/me` | guarda a aparência e o modo da própria conta |
 | `POST /knowledge/sync` | compara e devolve o plano, sem alterar arquivos |
 | `PUT /knowledge/files` | envia um arquivo |
 | `POST /knowledge/sync/{id}/apply` | aplica o plano confirmado e pede a indexação |

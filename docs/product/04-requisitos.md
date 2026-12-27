@@ -49,6 +49,7 @@ Os requisitos da Entrega 1 estão fechados. Os das Entregas 2 a 7 expressam a di
 | RF09 | O sistema deve mostrar no Início a ação "Escolher pasta" quando não houver pasta e a quantidade de referências quando houver. |
 | RF10 | O sistema deve apresentar somente recursos já disponíveis. |
 | RF11 | O sistema deve informar, em Conhecimento, que quem administra o serviço consegue ler trechos e que os trechos são processados pela OpenAI. |
+| RF96 | O sistema deve permitir que cada pessoa escolha a aparência, entre Suave, Relevo e Relevo puro, e o modo, entre Sistema, Claro e Escuro, e manter a escolha na conta. |
 
 ### F03. Sincronização da pasta
 
@@ -236,7 +237,7 @@ Valem para todas as entregas.
 | RNF04 | Requisições que alteram dados exigem `Origin` autorizado. | teste com origem diferente |
 | RNF05 | Segredos ficam no servidor, e cada serviço recebe apenas as variáveis de que precisa. | inspeção do Compose e do pacote do front |
 | RNF06 | O modelo nunca preenche campo bibliográfico. | teste do serviço de referências |
-| RNF07 | Texto cumpre contraste de 4,5:1, e contornos de controle, 3:1. | teste automático dos tokens |
+| RNF07 | Texto cumpre contraste de 4,5:1 em todas as aparências, e contornos de campos, 3:1. Relevo puro é exceção no contorno: exige escolha da pessoa e recupera o contorno quando o sistema pede mais contraste. | teste automático dos tokens |
 | RNF08 | Toda ação funciona por teclado, com foco visível, e nenhum estado depende só de cor. | Playwright e revisão manual |
 | RNF09 | Animações respeitam a preferência de movimento reduzido. | Playwright com a preferência ativa |
 | RNF10 | A interface funciona de 360 a 1.440 px ou mais, sem rolagem horizontal da página. | Playwright nas larguras de referência |
@@ -254,7 +255,7 @@ As issues são ligadas às histórias pelo código no título.
 | Funcionalidade | Requisitos | Histórias e tarefas |
 |---|---|---|
 | F01 | RF01 a RF08 | HU01, HU02, HU03, HU04 |
-| F02 | RF09 a RF11 | HU05, HU06 |
+| F02 | RF09 a RF11, RF96 | HU05, HU06, HU45 |
 | F03 | RF12 a RF22 | HU06, HU07, HU08, HU09 |
 | F04 | RF23 a RF30 | HU10, HU11, TEC07, TEC08 |
 | F05 | RF31 a RF42 | HU12, HU13, HU14, HU15, HU16, HU17 |
@@ -278,4 +279,4 @@ As issues são ligadas às histórias pelo código no título.
 
 - **Consensus:** os termos de uso precisam confirmar se cache e uso de uma chave por várias pessoas são permitidos. Decide RF68 a RF73, antes da Entrega 4.
 - **Figuras:** a exportação inclui figuras, mas o envio delas ao manuscrito ainda não foi definido. Decidir no design da Entrega 2.
-- **Tema escuro:** os valores existem, mas a troca só é liberada após a aprovação das telas escuras.
+- **Modo escuro:** os valores existem nas três aparências, mas Escuro e Sistema só aparecem no seletor após a aprovação das telas escuras.
