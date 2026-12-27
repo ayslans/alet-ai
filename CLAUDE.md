@@ -2,6 +2,8 @@
 
 Arquitetura de referência RAG multi-tenant: ingestão offline em **Airflow 3.4.1** (MinIO → PyMuPDF → pgvector) e inferência online em **FastAPI + LangGraph** (busca híbrida RRF + agente com memória persistente). Monorepo com dois deployables Python independentes que compartilham apenas o PostgreSQL.
 
+**Alet** é o produto em design sobre esta base: requisitos e histórias em `docs/product/`, tokens e componentes em `docs/design-system/`, protótipo em `docs/prototype/` (publicado à mão em https://alet-ai.netlify.app). Nada do Alet está implementado em `api/` ou `airflow/`; o protótipo não é código de produção. O README é uma visão geral em inglês; detalhe operacional vai para `docs/operations.md`.
+
 ## Stack
 
 | Camada | Tecnologia | Onde |

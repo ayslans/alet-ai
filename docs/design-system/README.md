@@ -1,0 +1,137 @@
+# Design system do Alet
+
+> As regras de produto, com requisitos e estados por entrega, estão em [06. Design system](../product/06-design-system.md). Esta pasta reúne o que se usa para construir: tokens, estilos e componentes. Em caso de divergência, vale o documento 06.
+
+| Arquivo | Conteúdo |
+|---|---|
+| [`tokens.json`](tokens.json) | cores, tipografia, espaços, raios e sombras nas seis combinações de tema |
+| [`alet.css`](alet.css) | os mesmos tokens como variáveis CSS, com as classes dos componentes |
+| [`components/`](components) | descrição e exemplo de cada componente |
+| [`index.html`](index.html) | catálogo com todos os exemplos e troca de tema. Abra o arquivo no navegador |
+
+O uso em telas completas está no [protótipo navegável](https://alet-ai.netlify.app).
+
+O Alet é um copiloto científico em LaTeX. A interface é neutra, serena e próxima do papel: a pessoa lê, decide e escreve, e a cor aparece somente quando informa algo.
+
+## Princípios
+
+1. **A cor informa.** Superfícies em cinza; cor só para origem e estado.
+2. **A origem está sempre visível.** Toda evidência traz `EtiquetaOrigem`, fonte e página.
+3. **Uma ação principal por tela**, em `ink`.
+4. **O movimento responde a uma ação** ou mostra progresso real.
+
+## Aparências
+
+Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usam os mesmos componentes, textos e medidas; mudam só superfície, sombra, contorno e raio.
+
+| Aparência | Raios | Profundidade | Característica |
+|---|---|---|---|
+| Suave | 14, 24 e 36 px | 6 px | `card` mais clara que `canvas`, sombra leve |
+| Relevo (padrão) | 16, 28 e 40 px | 9 px | superfície única, com contorno fino nos controles |
+| Relevo puro | 18, 32 e 44 px | 10 px | superfície única, só luz e sombra |
+
+- O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
+- O que se toca é elevado, com `shadow-raise`. O que agrupa usa `shadow-raise-lg`. O que recebe conteúdo ou está selecionado é rebaixado, com `shadow-inset`.
+- A luz vem sempre do alto, à esquerda.
+- Manuscrito e PDF ficam em `panel`, sem relevo, em qualquer aparência.
+- Relevo puro não cumpre 3:1 no contorno dos controles. É uma escolha da pessoa, nunca o padrão, e o contorno volta quando o sistema pede mais contraste.
+- Nunca escreva uma regra para uma aparência dentro de um componente: use os tokens.
+
+## Composição
+
+- Base em preto, branco e cinza. O impacto vem do contraste entre um painel claro e um escuro, não de cor.
+- Um `PainelContraste` por tela, no que a pessoa precisa ver primeiro.
+- Organize páginas de apresentação em blocos arredondados de tamanhos diferentes, com `space-12` entre eles.
+- Ilustre com desenho de linha fina, ligado ao assunto: folhas, fios, trechos e páginas.
+- A seta diagonal indica que algo se abre em outro lugar. Não a use como enfeite.
+- Evite rótulos em maiúsculas, numeração decorativa, emojis e texto cinza abaixo do contraste mínimo.
+
+## Textos
+
+- Escreva em português, com verbo que diz o que acontece: "Sincronizar pasta", "Baixar references.bib".
+- Use o mesmo nome do início ao fim: quem clica em "Aprovar" vê "Aprovada".
+- Erro informa o que houve e o que fazer: "Sem texto legível. Envie uma versão com texto."
+- Tela vazia oferece o primeiro passo: "Escolher pasta".
+- Só a primeira letra em maiúscula. Sem emoji e sem travessão.
+- "Referência" é o registro bibliográfico, "arquivo" é o documento e "citação" é o uso no texto. Não troque um pelo outro.
+- O nome é **Alet**, em Inter, peso 500. Ainda não há logotipo: não desenhe um.
+
+## Cores
+
+- Texto em `ink`; apoio em `text-2`. Ambos cumprem 4,5:1 em todas as superfícies e aparências.
+- Contorno de campo em `control-line` e de botão em `button-line`. `line` é só decorativa.
+- `graphite` representa a pasta da pessoa. `consensus` representa o Consensus e não tem outro uso.
+- `positive`, `negative` e `waiting` acompanham sempre um ícone ou uma palavra.
+- O modo escuro está definido nas três aparências, mas **aguarda aprovação**. Não o ofereça no produto até lá.
+
+## Tipografia
+
+- Títulos em Inter, peso 400, grandes e com espaço entre letras reduzido.
+- Source Serif 4 é a voz do artigo: só aparece no manuscrito, nas folhas e em trechos literais das fontes.
+- Título em dois tons: apoio em `control`, parte principal em `ink`, sempre com 24 px ou mais.
+- Interface em Inter, `ui` como padrão. Leitura em `reading`, com até 72 caracteres por linha.
+- Trechos `.tex` em `code`.
+- Nada abaixo de `caption`. No produto, as fontes são servidas pelo próprio app.
+
+## Espaço e forma
+
+- Use apenas a escala `space-4` a `space-72`.
+- `radius-control` em controles, `radius-card` em cartões e `radius-window` em janelas. Em elementos encaixados, o raio externo é o interno mais o espaçamento.
+- Cartões se separam pela sombra, sem contorno. Deixe `space-24` entre eles, para que as sombras não se encontrem.
+
+## Larguras
+
+| Largura | Comportamento |
+|---|---|
+| até 480 | uma coluna, `BarraCelular` |
+| 481 a 768 | uma coluna larga, `BarraCelular` |
+| 769 a 1024 | dois painéis, com fontes em gaveta |
+| 1025 a 1440 | três painéis, com fontes recolhíveis |
+| acima de 1440 | três painéis abertos |
+
+## Movimento
+
+- 120 ms para foco e seleção, 200 ms para abrir e recolher, 250 ms como limite.
+- Entradas em `ease-out`; mudanças de posição em `ease-in-out`.
+- Nenhuma ação espera a animação. Com movimento reduzido, a mudança aparece direto.
+
+## Acessibilidade
+
+- Foco visível em toda ação: anel de 2 px em `ink`, afastado 2 px.
+- Toda ação funciona por teclado, e nada depende só do mouse.
+- Alvos de `size-touch` em telas de toque.
+
+## Ícones
+
+Phosphor, versão regular, em 20 px na interface e 24 px em botões circulares e na barra do celular. O ícone herda a cor do texto. Ícone sem texto exige nome acessível.
+
+## Entrega de cada componente
+
+- **Entrega 1:** Botao, Campo, Abas, NavegacaoLateral, BarraCelular, Paginacao, Pasta, Sincronizacao, LinhaArquivo, EstadoReferencia, EtiquetaOrigem, BarraFiltros, PainelContraste e SeletorAparencia.
+- **Entrega 2:** BarraEditor.
+- **Entrega 3:** CampoTarefa, EtapasCoautor e CartaoProposta.
+
+### Catálogo
+
+| Componente | Para que serve |
+|---|---|
+| [Abas](components/Abas/README.md) | Alterna entre visões do mesmo conteúdo, como Arquivos e Referências. |
+| [BarraCelular](components/BarraCelular/README.md) | Navegação inferior até 768 px de largura. |
+| [BarraEditor](components/BarraEditor/README.md) | Formatação acima do manuscrito e ações de escrita em uma barra escura abaixo. |
+| [BarraFiltros](components/BarraFiltros/README.md) | Busca, filtros e modo de exibição de arquivos e referências em uma única barra. |
+| [Botao](components/Botao/README.md) | Botão de ação, com uma única versão principal por tela. |
+| [Campo](components/Campo/README.md) | Campo de texto com rótulo sempre visível. |
+| [CampoTarefa](components/CampoTarefa/README.md) | Campo principal do Início, com as referências em folhas empilhadas. |
+| [CartaoProposta](components/CartaoProposta/README.md) | Mudança proposta pelo coautor, com texto anterior, texto novo e evidências. |
+| [EstadoReferencia](components/EstadoReferencia/README.md) | Estado de conferência de uma referência bibliográfica. |
+| [EtapasCoautor](components/EtapasCoautor/README.md) | Mostra o que o coautor está fazendo, uma etapa por cartão. |
+| [EtiquetaOrigem](components/EtiquetaOrigem/README.md) | Indica de onde veio uma informação: da pasta da pessoa ou do Consensus. |
+| [LinhaArquivo](components/LinhaArquivo/README.md) | Linha com o arquivo, a referência gerada e o estado do processamento. |
+| [NavegacaoLateral](components/NavegacaoLateral/README.md) | Navegação principal no computador, aberta ou recolhida em ícones. |
+| [Paginacao](components/Paginacao/README.md) | Paginação numerada para listas longas de arquivos e referências. |
+| [PainelContraste](components/PainelContraste/README.md) | Dois painéis em uma moldura: o claro explica, o escuro mostra o resultado. |
+| [Pasta](components/Pasta/README.md) | Pasta do acervo, que se abre e mostra as folhas ao passar o mouse ou receber foco. |
+| [SeletorAparencia](components/SeletorAparencia/README.md) | Permite que cada pessoa escolha a aparência do Alet: Suave, Relevo ou Relevo puro. |
+| [Sincronizacao](components/Sincronizacao/README.md) | Área de sincronização, com progresso integrado e contagem real. |
+
+Os dados nos exemplos são fictícios.

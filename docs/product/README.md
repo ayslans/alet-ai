@@ -11,6 +11,10 @@ Documentação de UX, requisitos e arquitetura do Alet, o copiloto científico e
 | [05. Histórias](05-historias.md) | Como cada perfil usa cada funcionalidade e quando ela está pronta |
 | [06. Design system](06-design-system.md) | Como a interface se apresenta e se comporta |
 | [07. Arquitetura](07-arquitetura.md) | Como o sistema é organizado |
+| [Tokens e componentes](../design-system/README.md) | O que usar para construir a interface |
+| [Protótipo](../prototype/README.md) | Como o percurso funciona, com dados fictícios |
+
+O protótipo está publicado em **https://alet-ai.netlify.app**.
 
 ## Códigos
 

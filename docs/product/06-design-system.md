@@ -2,6 +2,8 @@
 
 Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Aquelas telas definem conteúdo e fluxo; a linguagem visual vigente é a das [referências atuais](#referências-visuais), adotadas depois. A [página inicial](#página-inicial) já segue essa linguagem. Em caso de divergência, vale este documento.
 
+Tokens, estilos e exemplos prontos para uso estão em [`docs/design-system`](../design-system/README.md). O percurso completo pode ser visto no [protótipo navegável](https://alet-ai.netlify.app), que também permite avaliar o modo escuro.
+
 ## Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
 2. A origem de cada informação está sempre visível.
