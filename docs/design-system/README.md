@@ -7,6 +7,7 @@
 | [`tokens.json`](tokens.json) | cores, tipografia, espaços, raios e sombras nas seis combinações de tema |
 | [`alet.css`](alet.css) | os mesmos tokens como variáveis CSS, com as classes dos componentes |
 | [`components/`](components) | descrição e exemplo de cada componente |
+| [`LICENSE-icons.txt`](LICENSE-icons.txt) | licença Apache 2.0 dos ícones Onyx |
 | [`index.html`](index.html) | catálogo com todos os exemplos e troca de tema. Abra o arquivo no navegador |
 
 O uso em telas completas está no [protótipo navegável](https://alet-ai.netlify.app).
@@ -103,9 +104,9 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usa
 
 ## Ícones
 
-[Lightning Design System](https://www.lightningdesignsystem.com), da Salesforce, conjunto *utility* 2.264.3, em 20 px na interface e 24 px em botões circulares e na barra do celular. O ícone herda a cor do texto. Ícone sem texto exige nome acessível. O sol e a lua do modo claro e escuro são desenho próprio.
+[Onyx](https://github.com/SchwarzIT/onyx/tree/main/packages/icons), da Schwarz Digits, pacote `@sit-onyx/icons` 1.14.0, em 20 px na interface e 24 px em botões circulares e na barra do celular. O ícone herda a cor do texto. Ícone sem texto exige nome acessível.
 
-Os ícones seguem a licença [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), e não a licença MIT do projeto: mantenha o desenho original e o crédito.
+Os ícones seguem a licença [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0), e não a licença MIT do projeto. A seta diagonal é a seta reta do conjunto, girada em 45 graus.
 
 ## Entrega de cada componente
 

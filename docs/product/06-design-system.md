@@ -151,7 +151,7 @@ Escala em px: 12, 14, 16, 20, 24, 28, 40 e 64. Interface em 14, leitura em 16, n
 
 ## Componentes
 
-Base: shadcn/ui com estes tokens e ícones do Lightning Design System (CC BY-ND 4.0, sem alterar o desenho e com crédito). Os componentes abaixo são próprios do app.
+Base: shadcn/ui com estes tokens e ícones Onyx (`@sit-onyx/icons`, Apache 2.0). Os componentes abaixo são próprios do app.
 
 ### Pasta
 Entrega 1. Representa uma pasta do acervo, em grafite.

@@ -72,7 +72,7 @@ A revisão sistemática com PRISMA fica para depois da Entrega 7, com design pr�
 ## 5. Regras comuns a todas as entregas
 
 ### Arquitetura
-- `frontend/`: Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, ícones do Lightning Design System, React Hook Form com Zod, TanStack Query e Zustand **[usuário]**. Zustand guarda só estado de tela; dados do servidor ficam no TanStack Query.
+- `frontend/`: Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, ícones Onyx (`@sit-onyx/icons`), React Hook Form com Zod, TanStack Query e Zustand **[usuário]**. Zustand guarda só estado de tela; dados do servidor ficam no TanStack Query.
 - Three.js com React Three Fiber entra apenas na Entrega 4, no grafo de citações, carregado sob demanda e com lista equivalente **[proposta]**.
 - `backend/`: a API FastAPI atual, hoje em `api/`.
 - `airflow/`: continua responsável por extrair, dividir e indexar.

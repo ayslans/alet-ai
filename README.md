@@ -229,7 +229,7 @@ Suggestions are welcome as issues or pull requests.
 <!-- LICENSE -->
 ## License
 
-Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information. The Lightning icons in the design system and the prototype keep their own [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) license.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information. The Onyx icons in the design system and the prototype keep their own [Apache 2.0 license](docs/design-system/LICENSE-icons.txt).
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -246,7 +246,7 @@ Project: [github.com/ayslans/alet-ai](https://github.com/ayslans/alet-ai) &middo
 ## Acknowledgments
 
 * [Best-README-Template](https://github.com/othneildrew/Best-README-Template)
-* [Salesforce Lightning Design System icons](https://www.lightningdesignsystem.com), used unmodified under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/)
+* [Onyx icons](https://github.com/SchwarzIT/onyx/tree/main/packages/icons)
 * [Inter](https://rsms.me/inter/) and [Source Serif 4](https://github.com/adobe-fonts/source-serif)
 * [Shields.io](https://shields.io)
 
