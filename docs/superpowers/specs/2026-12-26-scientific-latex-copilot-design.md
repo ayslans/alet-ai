@@ -1,6 +1,8 @@
 # Copiloto científico em LaTeX: design
 
-Data: 2026-12-26. Revisão 3: estrutura de pastas do guia do usuário. Situação: aguardando aprovação.
+Data: 2026-12-26. Revisão 3: estrutura de pastas do guia do usuário. Situação: aprovado em 2026-12-26.
+
+O detalhamento para o trabalho do dia a dia está em [`docs/product/`](../../product/README.md). Para o design system, vale [`06-design-system.md`](../../product/06-design-system.md).
 
 Marcação usada: **[usuário]** é decisão do usuário; **[proposta]** é escolha de quem escreveu o design, com o motivo, e pode ser corrigida.
 
