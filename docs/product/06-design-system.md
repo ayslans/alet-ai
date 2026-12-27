@@ -50,20 +50,20 @@ Cada pessoa escolhe a aparência em Perfil. As quatro usam os mesmos componentes
 |---|---|---|---|
 | Suave | 14, 24, 36 | 6 | `card` mais clara que `canvas`, sombra leve |
 | Relevo (padrão) | 16, 28, 40 | 9 | superfície única, com contorno fino nos controles |
-| Relevo puro | 18, 32, 44 | 10 | superfície única, só luz e sombra |
+| Relevo puro | 18, 32, 44 | 10 | superfície única, relevo mais profundo |
 | Vintage | 12, 16, 20 | 6 | creme, títulos em Newsreader e destaque verde-petróleo |
 
 - O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
-- O que se toca é elevado; o que recebe conteúdo ou está selecionado é rebaixado. A luz vem do alto, à esquerda.
+- Só o que se toca tem relevo; o que recebe conteúdo ou está pressionado é rebaixado. Cartões, tabelas, etiquetas e navegação que só agrupam são planos. A luz vem do alto, à esquerda.
 - Manuscrito e PDF ficam em `panel`, sem relevo, em qualquer aparência.
-- Relevo puro fica abaixo de 3:1 no contorno dos controles. É uma escolha da pessoa, nunca o padrão, e o seletor informa "Contornos mais discretos". Quando o sistema pede mais contraste, o contorno volta.
+- Sombra nunca é o único limite de um controle: todos têm contorno de 3:1, em qualquer aparência.
 - Componentes usam tokens e nunca testam qual aparência está ativa.
 
 | Token de sombra | Composição, com profundidade `d` | Uso |
 |---|---|---|
-| `shadow-raise` | deslocamento 0,6 d, desfoque 1,4 d | botões, etiquetas, aba atual |
-| `shadow-raise-lg` | deslocamento d, desfoque 2,4 d | cartões, pastas, tabelas, janelas |
-| `shadow-inset` | interna, deslocamento 0,4 d, desfoque 0,9 d | campos, progresso, item atual, pressionado |
+| `shadow-raise` | deslocamento 0,6 d, desfoque 1,4 d | botões e aba atual |
+| `shadow-raise-lg` | deslocamento d, desfoque 2,4 d | pastas e cartões que abrem algo |
+| `shadow-inset` | interna, deslocamento 0,4 d, desfoque 0,9 d | campos, item atual, pressionado |
 
 Cada sombra tem um par: luz acima, à esquerda (`#FFFFFF` no claro, `#343434` no escuro), e sombra abaixo, à direita (`#BCBCBC` e `#0D0D0D`; em Suave, `#CFCFCF` e `#101010`).
 
@@ -101,12 +101,10 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 | `card` | `#F4F4F4` | `#262626` | igual a Relevo |
 | `field` | `#FAFAFA` | `#202020` | igual a Relevo |
 | `soft` | `#ECECEC` | `#303030` | igual a Relevo |
-| `control-line` | igual a Relevo | igual a Relevo | transparente |
-| `button-line` | transparente | transparente | transparente |
 
-- Texto cumpre contraste de 4,5:1 nas quatro aparências. O contorno de campos cumpre 3:1 em Suave, Relevo e Vintage.
+- Texto cumpre contraste de 4,5:1 nas quatro aparências. O contorno de campos e botões cumpre 3:1 nas quatro.
 - Estado nunca depende só da cor: há sempre ícone ou palavra.
-- O modo claro ou escuro segue o sistema até a pessoa escolher. O escuro só é liberado após a aprovação das telas correspondentes.
+- O modo padrão é Claro. A pessoa pode escolher Escuro ou acompanhar o sistema. O escuro só é liberado após a aprovação das telas correspondentes.
 
 ## Tipografia
 
@@ -114,18 +112,18 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 |---|---|---|
 | Títulos e interface | Inter | 400, 500 e 600 |
 | Manuscrito e trechos de fontes | Source Serif 4 | 400 |
-| Código | monoespaçada do sistema | 400 |
+| Código | JetBrains Mono | 400 |
 
 Títulos usam peso 400 e espaço entre letras de -0,01 a -0,035 em. A serifa é a voz do artigo e não aparece em títulos da interface. Título em dois tons usa `control` na parte de apoio, sempre com 24 px ou mais.
 
-Escala em px: 12, 14, 16, 20, 24, 28, 40 e 64. Interface em 14, leitura em 16, nunca abaixo de 12. Fontes e ícones são servidos pelo próprio app.
+Escala em px: 14, 16, 18, 20, 24, 28, 40 e 64. Interface em 16; 14 só em etiquetas, atalhos e contagens. A leitura começa em 18 e pode ser ajustada para 16, 20 ou 24, com até 75 caracteres por linha. Fontes e ícones são servidos pelo próprio app.
 
 ## Medidas
 - **Espaços:** 4, 8, 12, 16, 24, 32, 48 e 72.
 - **Raios:** conforme a [aparência](#aparências). Em elementos encaixados, o raio externo é o interno mais o espaçamento.
-- **Botões:** 40 de altura, 44 em tela de toque. Só texto: 16 de cada lado. Com ícone à esquerda: 12 à esquerda e 16 à direita, com 4 entre ícone e texto. Com ícone à direita, o inverso.
-- **Botão circular:** 40 no computador e 52 na barra do celular, com ícone de 24.
-- **Barra do celular:** 72 de altura, até cinco colunas iguais, ícone de 24 e texto de 12.
+- **Botões e campos:** 44 de altura. Só texto: 16 de cada lado. Com ícone à esquerda: 12 à esquerda e 16 à direita, com 4 entre ícone e texto. Com ícone à direita, o inverso.
+- **Botão circular:** 44 no computador e 52 na barra do celular, com ícone de 24.
+- **Barra do celular:** 72 de altura, até cinco colunas iguais, ícone de 24 e texto de 14.
 
 ## Larguras
 
@@ -141,7 +139,7 @@ Escala em px: 12, 14, 16, 20, 24, 28, 40 e 64. Interface em 14, leitura em 16, n
 
 | Token | Valor | Uso |
 |---|---|---|
-| `motion-fast` | 120 ms | foco, passagem do mouse, seleção |
+| `motion-fast` | 150 ms | foco, passagem do mouse, seleção |
 | `motion-base` | 200 ms | abrir, recolher, trocar de estado |
 | `motion-max` | 250 ms | limite de qualquer transição |
 
@@ -238,12 +236,15 @@ Entrega 3. Texto anterior, texto novo e evidências, com "Aprovar" e "Recusar". 
 ### Área de trabalho do manuscrito
 **[proposta]**, em avaliação no protótipo. Ainda não altera requisitos nem entregas.
 
-- **Painéis:** Coautor e fontes, texto e PDF, com largura ajustável e guardada no navegador. Coautor e PDF podem ser ocultados. Até 1180 px, um painel por vez, em abas.
-- **Percurso:** Pesquisa, Escrita, Integridade, Revisão por pares, Revisão e Finalização. A integridade bloqueia citação sem suporte, e a passagem de etapa depende de aprovação humana.
+- **Painéis:** Sugestões e fontes, texto e PDF, com largura ajustável e guardada no navegador. Os três aparecem juntos a partir de 1700 px. Entre 1181 e 1699 px, Sugestões e PDF se alternam ao lado do texto, para preservar a linha de leitura. Até 1180 px, um painel por vez, em abas.
+- **Percurso:** Pesquisa, Escrita, Integridade, Revisão por pares, Revisão e Finalização. A integridade, conferida em 2.5 e 4.5, bloqueia citação sem suporte. Estrutura, integridade e parecer exigem uma lista de conferência; no parecer, a pessoa registra a própria avaliação antes de ver a do painel.
 - **Comandos:** Ctrl K abre a lista, Ctrl S compila, Ctrl Enter aceita o próximo trecho e Ctrl ponto alterna o modo foco. No Mac, a tecla é ⌘.
-- **Citação:** no texto, no LaTeX ou no PDF, abre os dados da fonte, o trecho e o resultado da auditoria.
-- **Propostas:** cada trecho pode ser aceito, editado, rejeitado ou desfeito. A edição recusa referência que não esteja confirmada.
-- **Custo:** busca ampla no Consensus e revisão por pares pedem confirmação antes de começar.
+- **Citação:** no texto, no LaTeX ou no PDF, abre a afirmação ao lado do trecho da fonte, com o resultado da auditoria. O mouse abre, e o clique fixa.
+- **Sugestões:** cada trecho é decidido em separado e pode ser aceito, editado, rejeitado ou desfeito. Não há aceite em lote. Correção de citação só aparece quando a pessoa pede.
+- **Escopo:** o painel informa as fontes em uso e as citações a auditar. A edição recusa referência que não esteja confirmada.
+- **Custo:** busca ampla no Consensus e revisão por pares pedem confirmação antes de começar, mostram a etapa, podem ser canceladas e não bloqueiam a escrita.
+
+As razões e as medições estão em [08. Evidências](08-evidencias.md).
 
 ### Seletor de aparência
 Entrega 1, em Perfil. Quatro opções com amostra, Suave, Relevo, Relevo puro e Vintage, e o modo: Sistema, Claro ou Escuro.

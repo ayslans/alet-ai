@@ -29,14 +29,15 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro us
 |---|---|---|---|
 | Suave | 14, 24 e 36 px | 6 px | `card` mais clara que `canvas`, sombra leve |
 | Relevo (padrão) | 16, 28 e 40 px | 9 px | superfície única, com contorno fino nos controles |
-| Relevo puro | 18, 32 e 44 px | 10 px | superfície única, só luz e sombra |
+| Relevo puro | 18, 32 e 44 px | 10 px | superfície única, relevo mais profundo |
 | Vintage | 12, 16 e 20 px | 6 px | creme, tinta espresso, `accent` verde-petróleo e títulos em Newsreader |
 
 - O tema é `<aparência>-<modo>` em `data-theme`: `suave-claro`, `relevo-escuro`, `puro-claro`.
-- O que se toca é elevado, com `shadow-raise`. O que agrupa usa `shadow-raise-lg`. O que recebe conteúdo ou está selecionado é rebaixado, com `shadow-inset`.
+- Só o que se toca tem relevo: `shadow-raise` em botões e abas, `shadow-raise-lg` em pastas e cartões que abrem algo. O que recebe conteúdo ou está pressionado é rebaixado, com `shadow-inset`.
+- Cartões, tabelas, etiquetas e navegação que só agrupam são planos, com contorno `line`.
 - A luz vem sempre do alto, à esquerda.
 - Manuscrito e PDF ficam em `panel`, sem relevo, em qualquer aparência.
-- Relevo puro não cumpre 3:1 no contorno dos controles. É uma escolha da pessoa, nunca o padrão, e o contorno volta quando o sistema pede mais contraste.
+- Sombra nunca é o único limite de um controle: todos têm contorno de 3:1, em qualquer aparência.
 - Nunca escreva uma regra para uma aparência dentro de um componente: use os tokens.
 
 ## Composição
@@ -71,7 +72,7 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro us
 - Títulos em Inter, peso 400, grandes e com espaço entre letras reduzido.
 - Source Serif 4 é a voz do artigo: só aparece no manuscrito, nas folhas e em trechos literais das fontes.
 - Título em dois tons: apoio em `control`, parte principal em `ink`, sempre com 24 px ou mais.
-- Interface em Inter, `ui` como padrão. Leitura em `reading`, com até 72 caracteres por linha.
+- Interface em Inter, `ui` como padrão. Leitura em `reading`, de 55 a 75 caracteres por linha.
 - Trechos `.tex` em `code`.
 - Nada abaixo de `caption`. No produto, as fontes são servidas pelo próprio app.
 
@@ -79,7 +80,7 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro us
 
 - Use apenas a escala `space-4` a `space-72`.
 - `radius-control` em controles, `radius-card` em cartões e `radius-window` em janelas. Em elementos encaixados, o raio externo é o interno mais o espaçamento.
-- Cartões se separam pela sombra, sem contorno. Deixe `space-24` entre eles, para que as sombras não se encontrem.
+- Deixe `space-24` entre pastas e cartões com relevo, para que as sombras não se encontrem.
 
 ## Larguras
 
@@ -93,15 +94,16 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As quatro us
 
 ## Movimento
 
-- 120 ms para foco e seleção, 200 ms para abrir e recolher, 250 ms como limite.
+- 150 ms para foco e seleção, 200 ms para abrir e recolher, 250 ms como limite.
 - Entradas em `ease-out`; mudanças de posição em `ease-in-out`.
 - Nenhuma ação espera a animação. Com movimento reduzido, a mudança aparece direto.
 
 ## Acessibilidade
 
-- Foco visível em toda ação: anel de 2 px em `ink`, afastado 2 px.
+- Foco visível em toda ação: anel de 2 px em `accent`, afastado 2 px.
 - Toda ação funciona por teclado, e nada depende só do mouse.
-- Alvos de `size-touch` em telas de toque.
+- Botões e campos com 44 px de altura; nenhum alvo abaixo de 24 px.
+- As razões estão em [08. Evidências](https://github.com/ayslans/alet-ai/blob/main/docs/product/08-evidencias.md).
 
 ## Ícones
 

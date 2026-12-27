@@ -49,7 +49,7 @@ Os requisitos da Entrega 1 estão fechados. Os das Entregas 2 a 7 expressam a di
 | RF09 | O sistema deve mostrar no Início a ação "Escolher pasta" quando não houver pasta e a quantidade de referências quando houver. |
 | RF10 | O sistema deve apresentar somente recursos já disponíveis. |
 | RF11 | O sistema deve informar, em Conhecimento, que quem administra o serviço consegue ler trechos e que os trechos são processados pela OpenAI. |
-| RF96 | O sistema deve permitir que cada pessoa escolha a aparência, entre Suave, Relevo, Relevo puro e Vintage, e o modo, entre Sistema, Claro e Escuro, e manter a escolha na conta. |
+| RF96 | O sistema deve permitir que cada pessoa escolha a aparência, entre Suave, Relevo, Relevo puro e Vintage, e o modo, entre Claro, Escuro e Sistema, com Claro como padrão, e manter a escolha na conta. |
 | RF97 | O sistema deve apresentar, antes da entrada, uma página inicial com demonstração interativa de dados fictícios, sem exigir conta. |
 | RF98 | O sistema deve oferecer a página inicial em português do Brasil e em inglês. |
 
@@ -239,7 +239,7 @@ Valem para todas as entregas.
 | RNF04 | Requisições que alteram dados exigem `Origin` autorizado. | teste com origem diferente |
 | RNF05 | Segredos ficam no servidor, e cada serviço recebe apenas as variáveis de que precisa. | inspeção do Compose e do pacote do front |
 | RNF06 | O modelo nunca preenche campo bibliográfico. | teste do serviço de referências |
-| RNF07 | Texto cumpre contraste de 4,5:1 em todas as aparências, e contornos de campos, 3:1. Relevo puro é exceção no contorno: exige escolha da pessoa e recupera o contorno quando o sistema pede mais contraste. | teste automático dos tokens |
+| RNF07 | Texto cumpre contraste de 4,5:1 em todas as aparências, e contornos de campos, 3:1. O limite vale para todo controle, em qualquer aparência. | teste automático dos tokens |
 | RNF08 | Toda ação funciona por teclado, com foco visível, e nenhum estado depende só de cor. | Playwright e revisão manual |
 | RNF09 | Animações respeitam a preferência de movimento reduzido. | Playwright com a preferência ativa |
 | RNF10 | A interface funciona de 360 a 1.440 px ou mais, sem rolagem horizontal da página. | Playwright nas larguras de referência |

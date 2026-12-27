@@ -81,11 +81,11 @@ Como pesquisador, quero ver no Início o próximo passo, para começar sem procu
 Como pesquisador, quero escolher entre Suave, Relevo, Relevo puro e Vintage, para trabalhar com o visual mais confortável para mim.
 
 **Critérios de aceitação**
-- [ ] Perfil mostra as três opções, com amostra de cada uma, e a atual identificada.
+- [ ] Perfil mostra as quatro opções, com amostra de cada uma, e a atual identificada.
 - [ ] A mudança aparece na hora e permanece ao entrar em outro computador.
-- [ ] Sem escolha, vale Relevo.
+- [ ] Sem escolha, vale Relevo no modo claro.
 - [ ] A página abre já na aparência escolhida, sem trocar depois de carregada.
-- [ ] Relevo puro informa "Contornos mais discretos", e o contorno volta quando o sistema pede mais contraste.
+- [ ] Todo controle mantém contorno de 3:1 nas quatro aparências.
 - [ ] A escolha funciona por teclado e é anunciada a leitores de tela.
 
 ### HU46: Conhecer o Alet antes de entrar
