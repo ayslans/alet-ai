@@ -1,12 +1,12 @@
 # Copiloto científico em LaTeX: design
 
-Data: 2026-12-26. Situação: aguardando aprovação.
+Data: 2026-12-26. Revisão 2: método por etapas, revisão simulada e refino editorial. Situação: aguardando aprovação.
 
 Marcação usada: **[usuário]** é decisão do usuário; **[proposta]** é escolha de quem escreveu o design, com o motivo, e pode ser corrigida.
 
 ## 1. Intenção
 
-Um app web em que o pesquisador reúne suas referências, escreve o artigo em LaTeX com um agente coautor e lê o PDF atualizado ao lado. O agente usa primeiro a pasta de referências da pessoa e recorre ao Consensus quando falta literatura.
+Um app web em que o pesquisador reúne suas referências, escreve o artigo em LaTeX com agentes e lê o PDF atualizado ao lado. O trabalho pode seguir um percurso por etapas, da pesquisa à exportação, que só avança com a aprovação da pessoa **[usuário]**. O agente usa primeiro a pasta de referências da pessoa e recorre ao Consensus quando falta literatura.
 
 O motivo é acelerar a escrita sem perder a confiança em cada citação (leitura nossa, apresentada ao usuário e não corrigida).
 
@@ -22,13 +22,15 @@ O copiloto substitui a ideia de usar o Open WebUI como front **[usuário]** e é
 - Cadastro aberto, cobrança e planos.
 - Edição do `.tex` no celular **[proposta]**.
 - OCR de PDFs digitalizados **[proposta]**.
+- Contornar detectores de texto de IA. O refino editorial busca clareza e a voz da pessoa, e o uso de IA é declarado **[usuário]**.
 - Modelos de IA locais: trechos dos documentos seguem para a OpenAI, como hoje.
 - Endereço público, certificado e hospedagem. O app é entregue escutando em `127.0.0.1`; expor é tarefa de implantação, com HTTPS na frente.
 
 ### O que seria um fracasso
 - Uma citação com chave válida que a fonte não sustenta, apresentada como confiável.
 - Uma pessoa ver documento, manuscrito ou conversa de outra.
-- Campo bibliográfico inventado pelo modelo.
+- Campo bibliográfico, dado ou resultado inventado pelo modelo.
+- Um texto que avança de etapa sem a pessoa ter decidido.
 
 ## 2. Público e limites
 
@@ -46,6 +48,8 @@ O copiloto substitui a ideia de usar o Open WebUI como front **[usuário]** e é
 | Consensus | MCP e REST; só REST | Só REST no início **[proposta]**. Cobre as cinco ferramentas previstas; duas integrações para o mesmo fim dobrariam a manutenção. |
 | Compilador | `tectonic`; `latexmk` com TeX Live fixo | `latexmk` **[proposta]**. ABNT usa `biblatex` e `biber`, e há incompatibilidade de versões em aberto no Tectonic (issue 1267). |
 | Geração do `.tex` | PyLaTeX; Jinja2 com um arquivo por seção | Jinja2 **[proposta]**. Os templates são classes LaTeX prontas; o controle necessário é por seção. |
+| Método científico por etapas | Usar os prompts da Academic Research Skills (ARS); escrever prompts próprios a partir do método | Prompts próprios **[usuário]**. A ARS é CC BY-NC 4.0, o que impediria uso comercial e conflitaria com a licença MIT deste repositório. |
+| Refino editorial | Adaptar o Humanizer; criar do zero | Adaptar **[proposta]**. A licença é MIT e exige manter o aviso. Os padrões precisam de versão em português. |
 | Atualização do PDF | WebSocket; SSE | SSE **[proposta]**. O fluxo é só do servidor para a tela, e a API já usa SSE. |
 
 ## 4. Entregas
@@ -54,9 +58,13 @@ São projetos sucessivos. Este documento fixa a visão e as regras comuns e deta
 
 1. **Conhecimento:** login, design system, página de conhecimento, sincronização da pasta, indexação e `references.bib` conferido.
 2. **Manuscrito:** templates, editor por seção, compilação isolada, PDF, histórico e exportação.
-3. **Coautor:** agente que propõe mudanças com diff e evidências.
+3. **Coautor:** agente que propõe mudanças com diff e evidências, verificação de citações e limite de uso por pessoa.
 4. **Consensus:** busca, importação de referências, texto completo, grafo de citações e pesquisas longas.
-5. **Auditoria:** verificação das afirmações do rascunho.
+5. **Percurso:** etapas, aprovações, planejamento guiado e verificação de integridade do manuscrito.
+6. **Revisão por pares simulada:** pareceres, plano de revisão, carta-resposta e nova checagem.
+7. **Finalização:** refino editorial com a voz da pessoa, verificação final, declaração de uso de IA e CRediT.
+
+A revisão sistemática com PRISMA fica para depois da Entrega 7, com design próprio **[proposta]**: exige protocolo, triagem e registro de exclusões, um fluxo diferente do percurso do artigo.
 
 ## 5. Regras comuns a todas as entregas
 
@@ -83,8 +91,30 @@ São projetos sucessivos. Este documento fixa a visão e as regras comuns e deta
 ### Confiança nas citações
 - O modelo nunca preenche campo bibliográfico. Campos vêm de `.bib`, Crossref, Consensus ou da pessoa.
 - Só referência **confirmada** pode ser citada.
-- Chave existente é necessária, mas não basta: cada citação do agente guarda a referência, a página e o trecho literal. O servidor confere se o trecho existe no texto da fonte antes de mostrar a proposta.
-- Artigo retratado não pode ser citado. A busca do Consensus não documenta esse aviso, então a consulta é feita no Crossref pelo DOI. Sem DOI, a interface mostra "Retratação não verificada".
+- Cada citação do agente guarda a referência, a página e o trecho literal que a sustenta.
+- A **prévia sempre compila**, com as citações pendentes marcadas. O bloqueio vale na passagem de etapa e na exportação final **[proposta]**. A pessoa pode exportar um rascunho a qualquer momento, identificado como rascunho.
+
+| Verificação | Como | Resultado |
+|---|---|---|
+| Chave existe no `references.bib` | código | bloqueia |
+| Trecho existe na fonte e na página indicada | código | bloqueia |
+| Artigo retratado | Crossref, pelo DOI | bloqueia |
+| Citação sem página ou trecho | código | bloqueia |
+| A fonte sustenta a afirmação | modelo | bloqueia, mas a pessoa pode liberar com justificativa registrada **[proposta]** |
+
+- A última linha é julgamento, sujeito a erro. Antes de bloquear, precisa ser medida em um conjunto de exemplos anotados em `evals/`, com taxa de acerto registrada; até lá, só avisa.
+- Citação escrita à mão pela pessoa segue as mesmas regras; o app ajuda a localizar o trecho.
+- A busca do Consensus não documenta aviso de retratação; por isso a consulta é no Crossref. Sem DOI, a interface mostra "Retratação não verificada", o que não bloqueia.
+
+### Procedência
+- Cada referência mantém um registro: arquivo e hash, DOI, origem de cada campo, data das consultas, quem confirmou e quando a retratação foi verificada. Nas entregas seguintes, soma as afirmações que a citam e as justificativas de liberação.
+- A pessoa vê esse registro no detalhe da referência desde a Entrega 1 e o recebe no pacote de exportação.
+
+### Agentes
+- Texto de PDFs, do Consensus ou colado para edição é **dado, nunca instrução**. Chega ao modelo delimitado e identificado, e quem lê esse texto não tem ferramenta que altere o manuscrito sem aprovação. Uma ordem encontrada no texto é mostrada à pessoa como achado.
+- Prompts ficam versionados em `api/src/application/prompts/`, escritos para este projeto. Quem constrói trabalha a partir deste documento e **não copia nem traduz textos, esquemas ou scripts da ARS**. O README credita a ARS como inspiração do método.
+- Trechos adaptados do Humanizer mantêm o aviso MIT em `THIRD_PARTY_NOTICES.md`.
+- O uso de tokens é registrado por conta e etapa. Etapas caras mostram a estimativa antes de começar.
 
 ### Padrão ABNT
 - Citação indireta leva autoria e ano. Página aparece só em citação direta **[usuário, padrão pessoal já adotado]**.
@@ -185,6 +215,8 @@ Casos que a ingestão atual não cobre e passam a ser cobertos:
 - A busca filtra por pessoa depois do índice vetorial. Com muitos tenants, isso pode devolver menos resultados que o pedido. A entrega inclui um teste com 50 tenants e o ajuste necessário no pgvector (varredura iterativa, que exige pgvector 0.8 ou mais recente; a imagem atual não tem versão fixa e deve passar a ter) para devolver `top_k` sempre que houver trechos suficientes.
 
 ### Referências
+Toda referência nasce com o registro de procedência descrito na seção 5.
+
 Ordem de identificação de cada PDF:
 1. Entrada de um `.bib` da pasta, ligada por DOI, pelo campo `file` ou por título idêntico após normalização. Fica **Confirmada** se tiver os campos obrigatórios do tipo, porque é um registro da própria pessoa; se não, **Incompleta**. Com DOI, os dados são comparados ao Crossref, e divergência de título, autoria ou ano leva a **Conferir**.
 2. DOI nos metadados ou nas duas primeiras páginas, consultado no Crossref. Fica **Confirmada** só se o título devolvido também aparecer nessas páginas, porque o DOI encontrado pode ser de outro trabalho citado. Se não, **Conferir**.
@@ -243,10 +275,11 @@ Uma conta nova sincroniza uma pasta com PDFs, um `.bib` e uma nota; vê todos os
 - Exportação em `.pdf` e `.zip` com fontes, figuras, classes e só as referências citadas.
 
 ### Entrega 3: Coautor
-- LangGraph, com as ferramentas `search_local_references`, `get_document_structure`, `upsert_section`, `add_bibtex_entry` e `compile_latex`.
-- `upsert_section` cria uma **proposta**, com diff e evidências. Só a aprovação da pessoa altera o manuscrito. Se a seção mudou depois da proposta, ela precisa ser refeita.
+- LangGraph, com as ferramentas `search_local_references`, `get_document_structure`, `upsert_section`, `apply_latex_patch`, `add_bibtex_entry`, `compile_latex` e `run_claim_alignment_audit`.
+- `upsert_section` e `apply_latex_patch` criam uma **proposta**, com diff e evidências. Só a aprovação da pessoa altera o manuscrito. Se a seção mudou depois da proposta, ela precisa ser refeita.
+- `add_bibtex_entry` só aceita dados vindos de uma fonte verificável, nunca texto gerado pelo modelo.
 - Erro de compilação causado por uma proposta volta ao agente no máximo duas vezes; depois é mostrado à pessoa.
-- Conteúdo de documentos é dado, nunca instrução para o agente.
+- Limite mensal de tokens por pessoa, definido pelo administrador. Ao atingi-lo, o editor, a compilação e a exportação continuam funcionando.
 - A busca lexical hoje usa só português. Como boa parte da literatura está em inglês, esta entrega cobre os dois idiomas.
 
 ### Entrega 4: Consensus
@@ -255,8 +288,42 @@ Uma conta nova sincroniza uma pasta com PDFs, um `.bib` e uma nota; vê todos os
 - Pesquisas `high` e `max` e extrações em lote pedem confirmação. Grafo, texto completo e esses níveis exigem plano pago.
 - **Antes de começar:** ler os termos de uso do Consensus, que não foi possível consultar, e confirmar se permitem cache e o uso de uma chave por várias pessoas. Se não permitirem, cada pessoa conecta a própria conta.
 
-### Entrega 5: Auditoria
-- Percorre o rascunho e classifica cada afirmação: sustentada, sem fonte, fonte não sustenta ou artigo retratado. Mostra a evidência e nunca altera o texto sozinha.
+### Entrega 5: Percurso
+
+| Etapa | O que a pessoa recebe | O que ela decide |
+|---|---|---|
+| 1. Pesquisa | pergunta, método proposto e conjunto inicial de referências | aprova os três |
+| 2. Escrita | estrutura detalhada; depois, as seções | aprova a estrutura antes da redação e cada seção |
+| 2.5 Integridade | relatório de verificação | corrige, ou libera com justificativa o que é julgamento |
+| 3. Revisão por pares | pareceres e plano de revisão | escolhe o que acatar |
+| 4. Revisão | mudanças em diff e carta-resposta | congela o conteúdo |
+| 4.5 Integridade final | refino editorial, se quiser, e nova verificação | aprova a versão final |
+| 5. Finalização | PDF, pacote e declarações | exporta |
+
+- O percurso é **opcional**: a pessoa pode entrar em qualquer etapa com um texto pronto, ou só pedir ajuda em uma seção **[proposta]**.
+- O estado do percurso é explícito e persistido. Sair e voltar dias depois retoma do mesmo ponto. Aprovação é sempre uma ação da pessoa na tela, nunca interpretação de uma mensagem do chat.
+- Voltar a uma etapa é permitido. Mudar conteúdo já verificado invalida só as verificações afetadas.
+- Planejamento guiado: conversa que faz perguntas para refinar o problema de pesquisa, comparação de artigos por motivo, método e achados, e revisão narrativa.
+- A verificação de integridade cobre: citações (tabela da seção 5); resultado sem dado que o sustente; método descrito e não informado pela pessoa; números que divergem entre seções; termos técnicos distorcidos; conclusão mais forte que a evidência; e literatura contrária ignorada. As que dependem do modelo seguem a regra de julgamento.
+- Resultados e métodos do estudo da pessoa vêm dela. Se faltarem, o agente pergunta e deixa uma marca visível no texto.
+- Até três ciclos de correção automática por verificação; depois, a decisão é da pessoa.
+- A barra do percurso entra no topo do Manuscrito e será mostrada ao usuário antes de ser construída.
+
+### Entrega 6: Revisão por pares simulada
+- Cinco pareceres separados: adequação à revista, domínio, método, perspectiva externa e contraponto. Uma preparação identifica a área e ajusta os papéis; uma síntese editorial reúne os pontos e sugere aceitar, revisão menor, revisão maior ou rejeitar.
+- Cada parecer é gerado sem ver os demais. Como usam o mesmo modelo, podem errar juntos: a tela diz que é uma simulação e não prevê a decisão da revista.
+- A síntese preserva divergências, em vez de escondê-las em uma média.
+- O plano de revisão vira lista de tarefas. Cada item é acatado, recusado com motivo ou adiado.
+- A carta-resposta aponta a mudança feita para cada item, e o app confere se todos foram respondidos e se a mudança existe no texto. A nova checagem é opcional.
+
+### Entrega 7: Finalização
+- **Refino editorial:** opcional e por seção, em português e inglês. Marca os padrões, reescreve, confere e entrega como diff. Os 26 padrões e suas seis categorias partem do Humanizer; os exemplos em português são escritos e testados neste projeto.
+- **Voz:** a pessoa pode fornecer de dois a três parágrafos próprios. A amostra é privada, usada só para ela e pode ser apagada.
+- **Fidelidade:** código compara citações, números, datas e siglas antes e depois, e descarta a reescrita se algo mudar. Nomes e sentido das afirmações passam por conferência do modelo, e a decisão final é da pessoa no diff.
+- O refino acontece **antes** da verificação final, para que nenhuma mudança escape dela.
+- **Declaração de uso de IA:** montada a partir do que foi de fato usado. As regras de cada revista guardam endereço e data da consulta, porque mudam; a pessoa revisa o texto antes de exportar.
+- **CRediT:** a pessoa informa os papéis de cada autor. IA nunca aparece como autora.
+- Exportação final em `.pdf` e `.zip`, com registro de procedência e declarações.
 
 ## 9. Riscos
 
@@ -265,6 +332,9 @@ Uma conta nova sincroniza uma pasta com PDFs, um `.bib` e uma nota; vê todos os
 | Custo da OpenAI com 50 pessoas | Na Entrega 1, os limites de arquivos por pessoa contêm o gasto com embeddings, e o uso de tokens é registrado por conta. O limite mensal em tokens entra na Entrega 3, quando o agente passa a ser o maior custo. |
 | Front do zero amplia o escopo | Entregas pequenas, cada uma utilizável sozinha. |
 | Metadados errados em PDFs antigos | Dados extraídos do PDF só são confirmados sozinhos com dupla checagem de DOI e título. Os demais vão para Conferir. |
+| Custo por artigo com vários agentes | A ARS estima de US$ 4 a 6 por percurso completo nos modelos que usa. Medir com o nosso, mostrar estimativa e aplicar o limite por pessoa. |
+| Verificação automática passar falsa segurança | Relatório separa o que o código conferiu, o que o modelo julgou e o que não foi verificado. |
+| Licença da ARS | Prompts e código próprios, revisão de cada mudança com esse critério e crédito no README. |
 | `.tex` malicioso | Compilador isolado, sem rede e sem segredos. |
 
 ## 10. A cargo de quem constrói
