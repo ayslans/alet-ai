@@ -1,6 +1,6 @@
 # Copiloto científico em LaTeX: design
 
-Data: 2026-12-26. Revisão 2: método por etapas, revisão simulada e refino editorial. Situação: aguardando aprovação.
+Data: 2026-12-26. Revisão 3: estrutura de pastas do guia do usuário. Situação: aguardando aprovação.
 
 Marcação usada: **[usuário]** é decisão do usuário; **[proposta]** é escolha de quem escreveu o design, com o motivo, e pode ser corrigida.
 
@@ -43,6 +43,7 @@ O copiloto substitui a ideia de usar o Open WebUI como front **[usuário]** e é
 | Decisão | Opções | Escolha e motivo |
 |---|---|---|
 | Front | Open WebUI com página própria; fork do Open WebUI; app próprio em Next.js | App próprio **[usuário]**. Editor, diff e PDF em três painéis não cabem bem no Open WebUI. |
+| Pastas | Manter `api/` e criar `web/`; adotar `frontend/` e `backend/` do guia | Guia do usuário **[usuário]**, com a regra de dependência da Clean Architecture preservada. O custo é mover a API atual. |
 | Onde construir | Substituir o front planejado aqui; produto separado | Neste repositório **[usuário]**. Reaproveita busca híbrida, trechos com página, agente e ingestão. |
 | Onde rodar | Servidor compartilhado; instalação em cada computador | Servidor **[proposta]**. Uma versão para manter e nada para instalar. O custo é sincronizar a pasta só com o app aberto, em vez do `watchdog` da especificação original. |
 | Consensus | MCP e REST; só REST | Só REST no início **[proposta]**. Cobre as cinco ferramentas previstas; duas integrações para o mesmo fim dobrariam a manutenção. |
@@ -69,19 +70,86 @@ A revisão sistemática com PRISMA fica para depois da Entrega 7, com design pr�
 ## 5. Regras comuns a todas as entregas
 
 ### Arquitetura
-- `web/`: Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Phosphor Icons, React Hook Form com Zod, TanStack Query e Zustand **[usuário]**. Zustand guarda só estado de tela; dados do servidor ficam no TanStack Query.
+- `frontend/`: Next.js (App Router), TypeScript, Tailwind CSS, shadcn/ui, Phosphor Icons, React Hook Form com Zod, TanStack Query e Zustand **[usuário]**. Zustand guarda só estado de tela; dados do servidor ficam no TanStack Query.
 - Three.js com React Three Fiber entra apenas na Entrega 4, no grafo de citações, carregado sob demanda e com lista equivalente **[proposta]**.
-- `api/`: continua em Clean Architecture. Adapters novos seguem o padrão Protocol em `domain/ports.py`, implementação em `infrastructure/` e injeção no `lifespan`.
+- `backend/`: a API FastAPI atual, hoje em `api/`.
 - `airflow/`: continua responsável por extrair, dividir e indexar.
-- `web/` ganha imagem própria e serviço no Compose. O navegador fala só com o `web`, que repassa `/api/*` para a API; assim a sessão usa um único endereço.
-- A estrutura `backend/`, `frontend/` da especificação original não é adotada: `api/` e `web/` cumprem o papel sem mover código existente **[proposta]**.
+- `frontend/` ganha imagem própria e serviço no Compose. O navegador fala só com ele, que repassa `/api/*` para a API; assim a sessão usa um único endereço.
+
+### Estrutura de pastas
+Segue o guia de pastas fornecido pelo usuário **[usuário]**. O guia foi escrito para React com Vite e Node com Express; abaixo está a versão para Next.js e FastAPI.
+
+```
+frontend/
+  public/            images/, icons/, favicon.ico
+  src/
+    app/             páginas e rotas (no guia: pages/, routes/, App.jsx, main.jsx)
+    assets/          fontes, estilos
+    components/
+      common/        próprios do app: pasta, etiqueta de origem, cartão de diff
+      ui/            shadcn/ui
+      layout/        barra lateral, painéis, barra do celular
+    hooks/
+    context/         providers do React
+    services/        chamadas à API (api.ts)
+    store/           Zustand
+    utils/
+  .env.example  package.json  next.config.ts
+
+backend/
+  src/
+    config/          settings.py, db.py
+    routes/          endereços e dependências de cada rota
+    controllers/     recebem a requisição, chamam um serviço e montam a resposta
+    middleware/      sessão, origem, limite de tentativas, erros
+    validations/     schemas Pydantic
+    services/        regras de negócio e agentes
+      prompts/
+      adapters/      PostgreSQL, MinIO, OpenAI, Airflow, Crossref, Consensus
+    models/          entities.py, ports.py
+    utils/
+    app.py           montagem da aplicação e das dependências
+    server.py        ponto de entrada
+  tests/
+  .env.example  pyproject.toml  Dockerfile
+
+airflow/  infra/  scripts/  docs/     sem mudança
+```
+
+Diferenças em relação ao guia, com o motivo:
+
+| No guia | Aqui | Motivo |
+|---|---|---|
+| `pages/`, `routes/`, `App.jsx`, `main.jsx` | `src/app/` | O App Router define páginas e rotas por pasta. Uma pasta `src/pages/` seria tratada pelo Next.js como rotas do roteador antigo. |
+| `vite.config.js` | `next.config.ts` | O projeto usa Next.js. |
+| `backend/package.json` | `pyproject.toml` | O backend é Python. |
+| `uploads/` | não existe | Arquivos ficam no MinIO, isolados por pessoa, nunca no disco da API. |
+| `.env` em cada pasta | um `.env` na raiz | Banco, Airflow e API compartilham valores. O Compose entrega a cada serviço só as variáveis dele. Cada pasta tem um `.env.example` com as suas. |
+
+**Clean Architecture continua valendo como regra de dependência**, agora com os nomes do guia:
+
+| Hoje | Passa a ser |
+|---|---|
+| `domain/` | `models/` |
+| `application/` | `services/` |
+| `infrastructure/` | `services/adapters/`, `config/` |
+| `interfaces/http/` | `routes/`, `controllers/`, `middleware/`, `validations/`, `app.py` |
+
+- `models/` não importa nenhuma outra camada nem faz entrada e saída.
+- `services/` depende só de `models/` e `utils/`; nunca de `services/adapters/`, `controllers/` ou FastAPI.
+- `services/adapters/` implementa as interfaces de `models/ports.py`. Só `app.py` cria adapters e os entrega aos serviços.
+- `controllers/` não contém regra de negócio nem SQL.
+- Um teste percorre os imports e falha se alguma dessas regras for quebrada.
+- Pastas só são criadas quando têm conteúdo.
+
+**Migração:** é a primeira tarefa da Entrega 1, em commit separado, com `git mv` e sem mudar comportamento. Os contratos HTTP e os nomes dos serviços no Compose ficam iguais. Alcança Dockerfile, Compose, Makefile, GitHub Actions, Jenkins, Dependabot, configuração do Ruff, `CLAUDE.md`, `AGENTS.md`, `README.md` e `docs/architecture/pipeline.md`. Remove do Git a pasta gerada `vtx_rag_api.egg-info`. Termina com os testes atuais, o build das imagens e o E2E passando.
 
 ### Identidade
 - Contas criadas por um administrador por linha de comando (`make user-add`), com senha provisória trocada no primeiro acesso **[proposta]**. Não há cadastro aberto nem recuperação por e-mail; o administrador redefine a senha.
 - Senha com Argon2id. Sessão opaca no banco, guardada como hash, em cookie `HttpOnly`, `Secure`, `SameSite=Lax`, com validade de 14 dias. Tentativas de login limitadas por conta e por endereço.
 - Requisições que alteram dados exigem `Origin` igual ao endereço configurado do app.
 - `tenant_id` é o id da conta, sempre derivado da sessão. O navegador nunca o envia.
-- As rotas atuais com `X-Tenant-ID` confiam no cabeçalho, e `X-Tenant-ID: all` alcança todos os tenants na ingestão. Elas continuam para operação e testes, mas **o `web` não as repassa**: há uma lista explícita de rotas permitidas, e as rotas novas ignoram esse cabeçalho. Elas usam uma dependência própria, `require_user`; a regra do `CLAUDE.md` que exige `require_tenant` em todo endpoint é atualizada na mesma entrega.
+- As rotas atuais com `X-Tenant-ID` confiam no cabeçalho, e `X-Tenant-ID: all` alcança todos os tenants na ingestão. Elas continuam para operação e testes, mas **o `frontend` não as repassa**: há uma lista explícita de rotas permitidas, e as rotas novas ignoram esse cabeçalho. Elas usam uma dependência própria, `require_user`; a regra do `CLAUDE.md` que exige `require_tenant` em todo endpoint é atualizada na mesma entrega.
 
 ### Dados
 - Toda tabela nova com `tenant_id` tem RLS `ENABLE` e `FORCE`, e toda consulta define `app.current_tenant` antes. Tabelas de conta e sessão não têm RLS por tenant, porque são lidas antes de o tenant existir; ficam acessíveis só pelo repositório de identidade.
@@ -112,7 +180,7 @@ A revisão sistemática com PRISMA fica para depois da Entrega 7, com design pr�
 
 ### Agentes
 - Texto de PDFs, do Consensus ou colado para edição é **dado, nunca instrução**. Chega ao modelo delimitado e identificado, e quem lê esse texto não tem ferramenta que altere o manuscrito sem aprovação. Uma ordem encontrada no texto é mostrada à pessoa como achado.
-- Prompts ficam versionados em `api/src/application/prompts/`, escritos para este projeto. Quem constrói trabalha a partir deste documento e **não copia nem traduz textos, esquemas ou scripts da ARS**. O README credita a ARS como inspiração do método.
+- Prompts ficam versionados em `backend/src/services/prompts/`, escritos para este projeto. Quem constrói trabalha a partir deste documento e **não copia nem traduz textos, esquemas ou scripts da ARS**. O README credita a ARS como inspiração do método.
 - Trechos adaptados do Humanizer mantêm o aviso MIT em `THIRD_PARTY_NOTICES.md`.
 - O uso de tokens é registrado por conta e etapa. Etapas caras mostram a estimativa antes de começar.
 
@@ -255,12 +323,12 @@ A tela atualiza estados por consulta a cada 3 segundos enquanto houver arquivo e
 ### Testes
 - **Unitários:** plano de sincronização (novo, alterado, movido, removido, igual, seleção vazia), caminhos maliciosos, chaves, união, estados das referências, serialização BibTeX com acentos e caracteres especiais.
 - **Exclusão de conta:** nada da pessoa resta no MinIO nem no banco, e o histórico fica anônimo.
-- **Segurança:** uma pessoa não lê nem altera arquivo, referência ou busca de outra; o `web` não repassa rotas com `X-Tenant-ID`; sessão expirada; limite de login.
+- **Segurança:** uma pessoa não lê nem altera arquivo, referência ou busca de outra; o `frontend` não repassa rotas com `X-Tenant-ID`; sessão expirada; limite de login.
 - **Front:** Vitest nos componentes próprios e Playwright no fluxo de entrar, sincronizar, conferir e baixar.
 - **E2E:** novas checagens em `scripts/test_e2e_stack.py`. As nove atuais continuam passando.
 - Crossref e OpenAI sempre com cliente falso nos testes unitários.
 
-O CI ganha lint, tipos e testes do `web`, por alvos no Makefile chamados pelo GitHub Actions e pelo Jenkins. `CLAUDE.md`, `README.md` e `docs/architecture/pipeline.md` são atualizados na mesma entrega.
+O CI ganha lint, tipos e testes do `frontend`, por alvos no Makefile chamados pelo GitHub Actions e pelo Jenkins. `CLAUDE.md`, `README.md` e `docs/architecture/pipeline.md` são atualizados na mesma entrega.
 
 ### Pronto quando
 Uma conta nova sincroniza uma pasta com PDFs, um `.bib` e uma nota; vê todos os estados chegarem ao fim; confere as referências; baixa um `references.bib` que o `biber` aceita sem erro; renomeia e remove arquivos e vê o resultado correto; e uma segunda conta não enxerga nada disso.
