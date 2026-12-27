@@ -1,12 +1,35 @@
 # 06. Design system
 
-Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. As aparências foram acrescentadas depois delas. Em caso de divergência, vale este documento.
+Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Aquelas telas definem conteúdo e fluxo; a linguagem visual vigente é a das [referências atuais](#referências-visuais), adotadas depois. Em caso de divergência, vale este documento.
 
 ## Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
 2. A origem de cada informação está sempre visível.
 3. Uma ação principal por tela.
 4. O movimento responde a uma ação ou mostra progresso real.
+
+## Referências visuais
+Oito imagens enviadas em 2026-12-26 substituem as anteriores. Elas são de terceiros e não entram neste repositório, que é público. O que foi adotado de cada uma:
+
+| Referência | O que o Alet adota |
+|---|---|
+| Página preta com blocos brancos em degrau | blocos arredondados, título grande e contraste forte entre claro e escuro |
+| Painel de componentes de uma plataforma de decoração | catálogo de estados em cartões e controles arredondados |
+| Página em francês com ondas e faixa preta | faixa escura com três cartões e desenho de linha em cada um |
+| Editor de mensagem | formatação acima e barra escura de ações abaixo do texto |
+| Barra de filtros em duas versões | busca, filtros e exibição em uma linha, nas versões clara e escura |
+| Dois painéis com código | moldura clara, título em dois tons, resultado no painel escuro |
+| Dois painéis com gráfico triangular | etiquetas claras e uma única cor de informação no painel escuro |
+| Página de serviços jurídicos | composição em blocos de tamanhos diferentes, traço fino e seta diagonal |
+
+Ficam de fora rótulos em maiúsculas, numeração decorativa, emojis, objetos 3D fotográficos e texto cinza abaixo do contraste mínimo.
+
+### Composição
+- Preto, branco e cinza formam a base. O destaque vem do contraste, não de cor.
+- Um painel de contraste por tela, no que a pessoa precisa ver primeiro.
+- Blocos separados por 12 px, com tamanhos diferentes conforme a importância.
+- Ilustração em traço fino, ligada ao assunto: folhas, fios, trechos e páginas.
+- A seta diagonal indica que algo se abre em outro lugar.
 
 ## Aparências
 Cada pessoa escolhe a aparência em Perfil. As três usam os mesmos componentes, textos e medidas; mudam superfície, sombra, contorno e raio.
@@ -38,6 +61,7 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 |---|---|---|---|
 | `canvas` | `#E8E8E8` | `#222222` | fundo e base do relevo |
 | `panel` | `#FAFAFA` | `#1E1E1E` | leitura longa: manuscrito e PDF |
+| `night` | `#0C0C0C` | `#0C0C0C` | painel de contraste, com os tokens do modo escuro |
 | `card` | `#E8E8E8` | `#222222` | cartões, tabelas e janelas |
 | `field` | `#E8E8E8` | `#222222` | fundo de campos |
 | `ink` | `#141414` | `#F2F2F2` | texto e botão principal |
@@ -75,11 +99,13 @@ Valores de Relevo. As diferenças das outras aparências estão na tabela seguin
 
 | Uso | Família | Peso |
 |---|---|---|
-| Títulos | Source Serif 4, com itálico para ênfase | 400 |
-| Interface | Inter | 400, 500 e 600 |
+| Títulos e interface | Inter | 400, 500 e 600 |
+| Manuscrito e trechos de fontes | Source Serif 4 | 400 |
 | Código | monoespaçada do sistema | 400 |
 
-Escala em px: 12, 14, 16, 20, 24, 32 e 56. Interface em 14, leitura em 16, nunca abaixo de 12. Fontes e ícones são servidos pelo próprio app.
+Títulos usam peso 400 e espaço entre letras de -0,01 a -0,035 em. A serifa é a voz do artigo e não aparece em títulos da interface. Título em dois tons usa `control` na parte de apoio, sempre com 24 px ou mais.
+
+Escala em px: 12, 14, 16, 20, 24, 28, 40 e 64. Interface em 14, leitura em 16, nunca abaixo de 12. Fontes e ícones são servidos pelo próprio app.
 
 ## Medidas
 - **Espaços:** 4, 8, 12, 16, 24, 32, 48 e 72.
@@ -207,11 +233,28 @@ Entrega 1, em Perfil. Três opções com amostra, Suave, Relevo e Relevo puro, e
 | Erro | a escolha vale nesta sessão, com "Não foi possível guardar. Tentar de novo" |
 | Vazio | não se aplica; sem escolha, vale Relevo |
 
+### Painel de contraste
+Entrega 1. Dois painéis em uma moldura `panel` de 12 px: o claro explica, o escuro mostra o resultado. O escuro usa `night` e recebe os tokens do modo escuro da mesma aparência. Até 640 px, um fica sobre o outro. Ele não depende da liberação do modo escuro.
+
+### Barra de filtros
+Entrega 1. Título e ação principal na primeira linha; busca, filtros e exibição em lista ou grade na segunda.
+
+| Estado | Aparência e comportamento |
+|---|---|
+| Normal | sem filtro ativo, "Limpar filtros" não aparece |
+| Foco | contorno visível em cada controle |
+| Carregando | a barra permanece; só a lista carrega |
+| Erro | mensagem no lugar da lista, com "Tentar de novo" |
+| Vazio | "Nenhuma referência com estes filtros" e "Limpar filtros" |
+
+### Barra do editor
+Entrega 2, com "Pedir ao coautor" na Entrega 3. Formatação acima do manuscrito; citação, equação, figura e coautor em uma barra escura abaixo. O texto fica em `panel`, com Source Serif 4 e sem relevo.
+
 ### Demais componentes
 Campo de tarefa com folhas empilhadas, visor de PDF e paginação numerada. A barra do percurso será mostrada e aprovada no design da Entrega 5.
 
 ## Textos da interface
-- O app se chama **Alet**, escrito assim. O nome fica em um único ponto de configuração.
+- O app se chama **Alet**, escrito assim, em Inter, peso 500. O nome fica em um único ponto de configuração.
 - Verbo que diz o que acontece: "Sincronizar pasta", "Baixar references.bib".
 - O mesmo nome do início ao fim da ação.
 - Erro informa o que houve e o que fazer.
