@@ -103,7 +103,9 @@ Cada pessoa escolhe a aparência em Perfil, com `SeletorAparencia`. As três usa
 
 ## Ícones
 
-Phosphor, versão regular, em 20 px na interface e 24 px em botões circulares e na barra do celular. O ícone herda a cor do texto. Ícone sem texto exige nome acessível.
+[Lightning Design System](https://www.lightningdesignsystem.com), da Salesforce, conjunto *utility* 2.264.3, em 20 px na interface e 24 px em botões circulares e na barra do celular. O ícone herda a cor do texto. Ícone sem texto exige nome acessível. O sol e a lua do modo claro e escuro são desenho próprio.
+
+Os ícones seguem a licença [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/), e não a licença MIT do projeto: mantenha o desenho original e o crédito.
 
 ## Entrega de cada componente
 
