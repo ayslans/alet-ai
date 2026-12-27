@@ -88,6 +88,22 @@ Como pesquisador, quero escolher entre Suave, Relevo e Relevo puro, para trabalh
 - [ ] Relevo puro informa "Contornos mais discretos", e o contorno volta quando o sistema pede mais contraste.
 - [ ] A escolha funciona por teclado e é anunciada a leitores de tela.
 
+### HU46: Conhecer o Alet antes de entrar
+- **Perfil:** Pesquisador
+- **Requisitos:** RF10, RF97, RF98
+- **Prioridade:** média
+
+Como pesquisador, quero ver como o Alet confere uma citação antes de ter conta, para entender se ele serve ao meu trabalho.
+
+**Critérios de aceitação**
+- [ ] "Experimente agora" e "Entrar" ficam no alto, à direita; em inglês, "Try now" e "Sign in".
+- [ ] "Experimente agora" leva à demonstração, e "Entrar", à tela de entrada.
+- [ ] Na demonstração, tocar em uma citação mostra o trecho e a página, e a afirmação sem sustentação pode ser corrigida e desfeita.
+- [ ] A página informa que o exemplo é fictício e que as contas são criadas por quem administra o serviço.
+- [ ] A demonstração funciona sem conta e não chama a API nem serviços externos.
+- [ ] Trocar o idioma muda todos os textos, inclusive os lidos por leitores de tela.
+- [ ] Nenhum recurso ainda indisponível é apresentado como disponível.
+
 ### HU06: Escolher a pasta de referências
 - **Perfil:** Pesquisador
 - **Requisitos:** RF11, RF12, RF13, RF14

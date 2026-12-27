@@ -1,6 +1,6 @@
 # 06. Design system
 
-Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Aquelas telas definem conteúdo e fluxo; a linguagem visual vigente é a das [referências atuais](#referências-visuais), adotadas depois. Em caso de divergência, vale este documento.
+Fonte de referência para a interface. As telas aprovadas estão em [`2026-12-26-copilot-screens.html`](../superpowers/specs/assets/2026-12-26-copilot-screens.html); os dados nelas são fictícios. Aquelas telas definem conteúdo e fluxo; a linguagem visual vigente é a das [referências atuais](#referências-visuais), adotadas depois. A [página inicial](#página-inicial) já segue essa linguagem. Em caso de divergência, vale este documento.
 
 ## Princípios
 1. A interface é neutra; a cor só aparece quando informa algo.
@@ -30,6 +30,16 @@ Ficam de fora rótulos em maiúsculas, numeração decorativa, emojis, objetos 3
 - Blocos separados por 12 px, com tamanhos diferentes conforme a importância.
 - Ilustração em traço fino, ligada ao assunto: folhas, fios, trechos e páginas.
 - A seta diagonal indica que algo se abre em outro lugar.
+
+## Página inicial
+Aprovada em 2026-12-26 e guardada em [`2026-12-26-alet-home.html`](../superpowers/specs/assets/2026-12-26-alet-home.html). É a página vista antes da entrada; "Início" é a tela de quem já entrou.
+
+- **Abertura:** blocos com o título em dois tons, a arte no painel escuro, os formatos aceitos e o convite à demonstração.
+- **Arte:** fios finos entram dispersos, passam por um único ponto e saem como linhas de texto. Um só fio é azul, o do Consensus. Eles crescem uma vez e param; com movimento reduzido, já aparecem prontos.
+- **Demonstração:** manuscrito no painel claro, trecho e página no painel escuro.
+- **Sequência:** faixa escura com pasta, referências e escrita, seguida da escolha de aparência.
+
+O protótipo carrega as fontes do Google; no app, elas são servidas localmente, como pede RNF16.
 
 ## Aparências
 Cada pessoa escolhe a aparência em Perfil. As três usam os mesmos componentes, textos e medidas; mudam superfície, sombra, contorno e raio.
