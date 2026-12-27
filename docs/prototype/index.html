@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Alet, página inicial</title>
-<meta name="claude:search" content="Página inicial do Alet, copiloto científico em LaTeX. Blocos claros e um painel preto com arte generativa, em que fios dispersos se tornam linhas ordenadas. Traz os botões Experimente agora e Entrar, uma demonstração de citações com evidência e a escolha de aparência. Em português do Brasil e inglês. Landing page, home page, bento grid.">
+<meta name="claude:search" content="Página inicial do Alet, copiloto científico em LaTeX. Janela preta com blocos claros encaixados, arte generativa em fios e um bloco que alterna entre claro e escuro. Traz os botões Experimente agora e Entrar, uma demonstração de citações com evidência e a escolha de aparência. Em português do Brasil e inglês. Landing page, home page, bento grid.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
 <style>:root{--canvas:#E8E8E8;--panel:#FAFAFA;--night:#0C0C0C;--card:#E8E8E8;--field:#E8E8E8;--soft:#E8E8E8;--ink:#141414;--on-ink:#FFFFFF;--text-2:#555555;--line:#D6D6D6;--control:#767676;--control-line:#767676;--button-line:#767676;--graphite:#5F5F5F;--folder-back:#3F3F3F;--consensus:#2F55D4;--consensus-soft:#E8EDFC;--positive:#176A43;--positive-soft:#E4F3EA;--negative:#A83226;--negative-soft:#FBE9E6;--waiting:#7D4E00;--shadow-raise:5.4px 5.4px 12.6px #BCBCBC, -5.4px -5.4px 12.6px #FFFFFF;--shadow-raise-lg:9px 9px 21.6px #BCBCBC, -9px -9px 21.6px #FFFFFF;--shadow-inset:inset 3.6px 3.6px 8.1px #BCBCBC, inset -3.6px -3.6px 8.1px #FFFFFF;--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;--space-48:48px;--space-72:72px;--radius-control:16px;--radius-card:28px;--radius-window:40px;--radius-control-suave:14px;--radius-card-suave:24px;--radius-window-suave:36px;--radius-control-puro:18px;--radius-card-puro:32px;--radius-window-puro:44px;--size-button:40px;--size-touch:44px;--size-circle:40px;--size-fab:52px;--size-mobile-bar:72px;--size-sidebar:240px;--size-sidebar-min:72px;--font-serif:"Source Serif 4", Georgia, serif;--font-sans:Inter, system-ui, sans-serif;--font-mono:ui-monospace, Consolas, monospace;}[data-theme=relevo-claro]{--canvas:#E8E8E8;--panel:#FAFAFA;--night:#0C0C0C;--card:#E8E8E8;--field:#E8E8E8;--soft:#E8E8E8;--ink:#141414;--on-ink:#FFFFFF;--text-2:#555555;--line:#D6D6D6;--control:#767676;--control-line:#767676;--button-line:#767676;--graphite:#5F5F5F;--folder-back:#3F3F3F;--consensus:#2F55D4;--consensus-soft:#E8EDFC;--positive:#176A43;--positive-soft:#E4F3EA;--negative:#A83226;--negative-soft:#FBE9E6;--waiting:#7D4E00;--shadow-raise:5.4px 5.4px 12.6px #BCBCBC, -5.4px -5.4px 12.6px #FFFFFF;--shadow-raise-lg:9px 9px 21.6px #BCBCBC, -9px -9px 21.6px #FFFFFF;--shadow-inset:inset 3.6px 3.6px 8.1px #BCBCBC, inset -3.6px -3.6px 8.1px #FFFFFF;}[data-theme=relevo-escuro]{--canvas:#222222;--panel:#1E1E1E;--night:#0C0C0C;--card:#222222;--field:#222222;--soft:#222222;--ink:#F2F2F2;--on-ink:#161616;--text-2:#B4B4B4;--line:#3A3A3A;--control:#8C8C8C;--control-line:#8C8C8C;--button-line:#8C8C8C;--graphite:#A3A3A3;--folder-back:#6E6E6E;--consensus:#9DB2FF;--consensus-soft:#232B4A;--positive:#7FD6A8;--positive-soft:#1B3326;--negative:#FF9D92;--negative-soft:#3E211D;--waiting:#F0B95A;--shadow-raise:5.4px 5.4px 12.6px #0D0D0D, -5.4px -5.4px 12.6px #343434;--shadow-raise-lg:9px 9px 21.6px #0D0D0D, -9px -9px 21.6px #343434;--shadow-inset:inset 3.6px 3.6px 8.1px #0D0D0D, inset -3.6px -3.6px 8.1px #343434;}[data-theme=suave-claro]{--canvas:#E8E8E8;--panel:#FAFAFA;--night:#0C0C0C;--card:#F4F4F4;--field:#FAFAFA;--soft:#ECECEC;--ink:#141414;--on-ink:#FFFFFF;--text-2:#555555;--line:#D6D6D6;--control:#767676;--control-line:#767676;--button-line:#76767600;--graphite:#5F5F5F;--folder-back:#3F3F3F;--consensus:#2F55D4;--consensus-soft:#E8EDFC;--positive:#176A43;--positive-soft:#E4F3EA;--negative:#A83226;--negative-soft:#FBE9E6;--waiting:#7D4E00;--shadow-raise:3.6px 3.6px 8.4px #CFCFCF, -3.6px -3.6px 8.4px #FFFFFF;--shadow-raise-lg:6px 6px 14.4px #CFCFCF, -6px -6px 14.4px #FFFFFF;--shadow-inset:inset 2.4px 2.4px 5.4px #CFCFCF, inset -2.4px -2.4px 5.4px #FFFFFF;}[data-theme=suave-escuro]{--canvas:#1C1C1C;--panel:#1E1E1E;--night:#0C0C0C;--card:#262626;--field:#202020;--soft:#303030;--ink:#F2F2F2;--on-ink:#161616;--text-2:#B4B4B4;--line:#3A3A3A;--control:#8C8C8C;--control-line:#8C8C8C;--button-line:#8C8C8C00;--graphite:#A3A3A3;--folder-back:#6E6E6E;--consensus:#9DB2FF;--consensus-soft:#232B4A;--positive:#7FD6A8;--positive-soft:#1B3326;--negative:#FF9D92;--negative-soft:#3E211D;--waiting:#F0B95A;--shadow-raise:3.6px 3.6px 8.4px #101010, -3.6px -3.6px 8.4px #343434;--shadow-raise-lg:6px 6px 14.4px #101010, -6px -6px 14.4px #343434;--shadow-inset:inset 2.4px 2.4px 5.4px #101010, inset -2.4px -2.4px 5.4px #343434;}[data-theme=puro-claro]{--canvas:#E8E8E8;--panel:#FAFAFA;--night:#0C0C0C;--card:#E8E8E8;--field:#E8E8E8;--soft:#E8E8E8;--ink:#141414;--on-ink:#FFFFFF;--text-2:#555555;--line:#D6D6D6;--control:#767676;--control-line:#76767600;--button-line:#76767600;--graphite:#5F5F5F;--folder-back:#3F3F3F;--consensus:#2F55D4;--consensus-soft:#E8EDFC;--positive:#176A43;--positive-soft:#E4F3EA;--negative:#A83226;--negative-soft:#FBE9E6;--waiting:#7D4E00;--shadow-raise:6px 6px 14px #BCBCBC, -6px -6px 14px #FFFFFF;--shadow-raise-lg:10px 10px 24px #BCBCBC, -10px -10px 24px #FFFFFF;--shadow-inset:inset 4px 4px 9px #BCBCBC, inset -4px -4px 9px #FFFFFF;}[data-theme=puro-escuro]{--canvas:#222222;--panel:#1E1E1E;--night:#0C0C0C;--card:#222222;--field:#222222;--soft:#222222;--ink:#F2F2F2;--on-ink:#161616;--text-2:#B4B4B4;--line:#3A3A3A;--control:#8C8C8C;--control-line:#8C8C8C00;--button-line:#8C8C8C00;--graphite:#A3A3A3;--folder-back:#6E6E6E;--consensus:#9DB2FF;--consensus-soft:#232B4A;--positive:#7FD6A8;--positive-soft:#1B3326;--negative:#FF9D92;--negative-soft:#3E211D;--waiting:#F0B95A;--shadow-raise:6px 6px 14px #0D0D0D, -6px -6px 14px #343434;--shadow-raise-lg:10px 10px 24px #0D0D0D, -10px -10px 24px #343434;--shadow-inset:inset 4px 4px 9px #0D0D0D, inset -4px -4px 9px #343434;}
@@ -163,19 +163,16 @@ p{margin:0}
 .al-look__name .al-i{visibility:hidden}.al-look__item:has(:checked) .al-look__name .al-i{visibility:visible}
 @media(max-width:560px){.al-look__list{grid-template-columns:minmax(0,1fr);gap:var(--space-16)}.al-look__art{height:104px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-.modo{position:fixed;right:24px;bottom:24px;z-index:4;width:52px;height:52px}[data-theme$=claro] .modo .sol,[data-theme$=escuro] .modo .lua{display:none}
-@media(max-width:760px){.modo{right:16px;bottom:16px}#app:has(.shell)~.modo{bottom:88px}}
 </style>
 <style>
 html{scroll-behavior:smooth}
 body{padding:clamp(8px,1.6vw,24px);font-size:16px;line-height:26px;overflow-x:clip}
 *{min-width:0}
-.page{max-width:1320px;margin:auto;padding:clamp(10px,1.6vw,24px);background:var(--panel);border-radius:clamp(28px,3vw,44px)}
+.page{max-width:1320px;margin:auto}
 .tile{background:var(--canvas);color:var(--ink);border-radius:var(--radius-card);padding:clamp(20px,2.4vw,36px);display:flex;flex-direction:column;align-items:flex-start;position:relative;overflow:hidden}
 .al-night.tile{background:var(--night)}
 h1,h2,h3{font-weight:400;margin:0;letter-spacing:-.03em;text-wrap:balance}
-h1{font-size:clamp(38px,4.6vw,64px);line-height:1.06;letter-spacing:-.04em}h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12}h3{font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.01em}
+h1{font-size:clamp(38px,4.7vw,64px);line-height:1.02;letter-spacing:-.04em}h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12}h3{font-size:20px;line-height:26px;font-weight:500;letter-spacing:-.01em}
 h1 span,h2 span{color:var(--control)}
 section{padding-block:clamp(56px,7vw,96px) 0}
 .pad{padding-inline:clamp(4px,1.6vw,24px)}
@@ -183,21 +180,28 @@ section{padding-block:clamp(56px,7vw,96px) 0}
 .al-btn{min-height:44px;font-size:14px}a.al-btn{text-decoration:none}
 .end{margin-top:auto}
 
-header.tile{flex-direction:row;align-items:center;gap:12px;padding:10px 10px 10px 24px;overflow:visible}
-.logo{font:500 26px/1 var(--font-sans);letter-spacing:-.05em;color:inherit;text-decoration:none;margin-right:auto}
-.lang{min-width:44px;min-height:44px;border:0;background:none;color:var(--text-2);font:500 14px/20px var(--font-sans);border-radius:var(--radius-control)}.lang:hover{color:var(--ink)}
+.win{background:var(--night);border-radius:clamp(24px,3vw,40px);padding:clamp(10px,2.4vw,32px) clamp(10px,3.4vw,48px) clamp(20px,3.4vw,48px)}
+.bar{display:flex;align-items:center;gap:4px;border:1px solid var(--control);border-radius:16px;padding:5px 5px 5px 20px}
+.bar .al-btn{box-shadow:none}.bar nav{display:flex;gap:28px;margin-inline:auto}.bar nav a{color:var(--ink);text-decoration:none;font-size:14px;line-height:44px}.bar nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.logo{font:500 24px/44px var(--font-sans);letter-spacing:-.05em;color:var(--ink);text-decoration:none}
+.lang{min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font:500 14px/20px var(--font-sans);border-radius:var(--radius-control)}.lang:hover{text-decoration:underline}
 .short{display:none}
-
-.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
-.a{grid-column:span 7;min-height:380px;gap:0}.b{grid-column:span 5;grid-row:span 2;padding:0;min-height:640px}.c{grid-column:span 3}.d{grid-column:span 4}
-.b canvas{display:block;width:100%;flex:1;height:0;min-height:0;touch-action:pan-y}
-.b .art-note{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px;color:var(--text-2);padding:8px 24px 14px;width:100%}
-.c,.d{min-height:248px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;position:relative}
-.draw{position:absolute;fill:none;stroke:var(--control);stroke-width:1.2;pointer-events:none}
-.d{text-decoration:none}.d .al-i{width:32px;height:32px;position:absolute;right:24px;top:24px}.d:hover h3{text-decoration:underline;text-underline-offset:4px}
+.grade{position:relative;margin-top:clamp(12px,2.4vw,32px);display:grid;grid-template-columns:20fr 11fr 14fr 14fr 18fr 18fr;grid-template-rows:clamp(140px,12.4vw,164px) clamp(150px,13vw,172px) 70px 96px clamp(158px,13vw,172px)}
+.grade>*{position:relative}
+.forma{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.forma path{fill:var(--tile);transition:fill 250ms ease-out}
+.win{--tile:#FAFAFA}[data-theme$=escuro]>.page .win{--tile:#2A2A2A}
+.w{color:var(--ink);padding:clamp(16px,2vw,28px);font-size:16px;line-height:24px;transition:color 250ms ease-out}
+.H{grid-area:1/1/3/4;align-self:stretch;display:flex;align-items:flex-end;padding-bottom:16px}.f1{grid-area:1/4}.f2{grid-area:3/1/4/3}.f3{grid-area:4/2}.f4{grid-area:3/4/5/5}.f5{grid-area:2/5;display:flex;align-items:flex-end}
+.arte{grid-area:2/4;border:0;background:none;padding:6px;border-radius:var(--radius-card)}.arte canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.ir{grid-area:1/6;margin-left:14px;text-decoration:none;display:flex;flex-direction:column;justify-content:space-between;font-weight:500}.ir:hover span{text-decoration:underline;text-underline-offset:4px}.ir .al-i{width:40px;height:40px;align-self:flex-end;transition:translate 200ms ease-out}.ir:hover .al-i{translate:4px -4px}
+.luz{grid-area:5/5;border:0;background:none;font:500 16px/22px var(--font-sans);text-align:left;display:flex;flex-direction:column;justify-content:space-between}
+.luz svg{width:clamp(56px,5.4vw,72px);height:auto;fill:var(--ink)}.luz .corte{transition:transform 250ms ease-out;transform:translate(46px,-30px)}[data-theme$=escuro]>.page .luz .corte{transform:none}.luz .disco{transform-origin:32px 32px;transform:scale(.55);transition:transform 250ms ease-out}[data-theme$=escuro]>.page .luz .disco{transform:none}.luz .raios{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;transition:opacity 200ms ease-out}[data-theme$=escuro]>.page .luz .raios{opacity:0}.luz:hover span{text-decoration:underline;text-underline-offset:4px}
+.nota{padding:clamp(12px,1.4vw,20px);font-size:15px;line-height:22px;color:var(--text-2)}.nota h3{font-size:16px;line-height:24px;margin-top:8px;color:var(--ink)}.nota .al-i{width:24px;height:24px;color:var(--ink)}
+.n1{grid-area:1/5}.n2{grid-area:3/6/6/7;margin-left:14px;padding-left:0}.n3{grid-area:5/4}
+.texto{grid-area:4/1/6/2;padding:24px 20px 0 12px;font-size:16px;line-height:25px;color:var(--ink)}.texto a{display:inline-block;margin-top:14px;color:var(--ink);font-weight:500;line-height:44px;text-underline-offset:8px}
 
 .al-frame{margin-top:32px;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:0;padding:0;background:none}
-.al-frame>*{padding:clamp(20px,3vw,40px)}.al-frame>.sheet{background:var(--canvas);display:block}
+.al-frame>*{padding:clamp(20px,3vw,40px)}.al-frame>.sheet{background:var(--panel);display:block}
 .sheet h3{font:400 24px/32px var(--font-serif);letter-spacing:0}
 .sheet p{font:400 clamp(19px,2vw,23px)/1.75 var(--font-serif);margin-top:12px}
 .cite{border:0;background:none;padding:2px 4px;margin:0 -2px;border-radius:6px;font:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;color:var(--text-2)}
@@ -212,31 +216,39 @@ header.tile{flex-direction:row;align-items:center;gap:12px;padding:10px 10px 10p
 .steps svg{width:100%;height:132px;fill:none;stroke:var(--control);stroke-width:1.2}.steps svg .on{stroke:var(--ink)}.steps svg .dot{fill:var(--ink);stroke:none}.steps svg .off{fill:var(--line);stroke:none}.steps svg .bad{fill:none;stroke:var(--waiting);stroke-width:2}
 .steps p{color:var(--text-2);margin-top:6px}
 .al-look{margin-top:32px;max-width:none}
-footer{margin-top:clamp(56px,7vw,96px);font-size:14px;line-height:22px;color:var(--text-2);display:grid;gap:8px;padding-bottom:16px}footer p{max-width:84ch}
-dialog{border:0;border-radius:var(--radius-window);background:var(--card);color:var(--ink);padding:32px;width:min(440px,calc(100vw - 32px));box-shadow:0 24px 64px rgba(0,0,0,.35)}
-dialog::backdrop{background:rgba(20,20,20,.45)}dialog p{margin:12px 0 24px;color:var(--text-2)}
-@media(max-width:980px){.a,.b{grid-column:1/-1}.a{min-height:0;gap:32px}.b{grid-row:auto;min-height:0}.b canvas{flex:none;height:340px}.c,.d{grid-column:span 6}.steps,.al-frame{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:560px){.c,.d{grid-column:1/-1}.long{display:none}.short{display:inline}header.tile{gap:4px;padding:6px 6px 6px 16px}.logo{font-size:22px}header .al-btn{padding-inline:11px}}
+#inicio>section:last-child{padding-bottom:0}footer{margin-top:clamp(56px,7vw,96px);font-size:14px;line-height:22px;color:var(--text-2);display:grid;gap:8px;padding-bottom:16px}footer p{max-width:84ch}
+@media(max-width:980px){.steps,.al-frame{grid-template-columns:minmax(0,1fr)}.bar nav{display:none}.logo{margin-right:auto}
+.grade{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto repeat(2,clamp(150px,34vw,260px)) auto auto auto}
+.H{grid-area:1/1/2/5;padding-block:28px 24px}h1{font-size:clamp(38px,9vw,72px)}.f1,.f2,.f3,.f4,.f5{display:none}
+.arte{grid-area:2/1/3/3}.ir{grid-area:2/3/3/5;margin:0}.luz{grid-area:3/1/4/3}.n1{grid-area:3/3/4/5}.n2{grid-area:5/1/6/3;margin:0;padding-left:12px}.n3{grid-area:5/3/6/5}.texto{grid-area:4/1/5/5;padding:24px 12px 8px}}
+@media(max-width:560px){.long{display:none}.short{display:inline}.bar{padding-left:14px}.bar .al-btn{padding-inline:11px}.nota{font-size:14px;line-height:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body data-theme="relevo-claro">
 <div class="page">
-<header class="tile">
+<main id="inicio">
+<div class="win al-night" data-theme="relevo-escuro">
+<header class="bar">
   <a class="logo" href="#inicio">Alet</a>
+  <nav aria-label="Nesta página" data-nav><a href="#experimente" data-i="nD">Demonstração</a><a href="#como" data-i="nC">Como funciona</a><a href="#aparencia" data-i="nA">Aparência</a></nav>
   <button class="lang" id="lang" lang="en" aria-label="Read in English">EN</button>
   <a class="al-btn al-btn--main" href="#experimente"><span class="long" data-i="try">Experimente agora</span><span class="short" data-i="tryS">Experimente</span></a>
   <a class="al-btn" id="entrar" href="app.html" data-i="signin">Entrar</a>
 </header>
-<main id="inicio">
-<div class="bento">
-  <div class="tile a"><h1 data-i="h1"><span>Das suas referências</span> ao artigo pronto</h1><p class="lead end" data-i="lead">O Alet lê a sua pasta, escreve com você em LaTeX e mostra o trecho e a página que sustentam cada citação.</p></div>
-  <div class="tile b al-night" data-theme="relevo-escuro"><canvas id="arte" role="img" aria-label="Fios dispersos se cruzam e se tornam linhas ordenadas de texto"></canvas><div class="art-note"><button class="al-link" id="nova" style="min-height:44px" data-i="again">Tecer de novo</button></div></div>
-  <div class="tile c"><h3 data-i="tF">Sua pasta</h3>
-    <svg class="draw" style="right:18px;top:40px;width:170px" viewBox="0 0 170 130" aria-hidden="true"><path d="M30 34 96 10l58 22-66 26zM30 48l58 24 66-26M30 62l58 24 66-26M30 76l58 24 66-26M30 34v42M154 32v28M88 58v42"/></svg>
-    <div class="chips"><span class="al-chip">PDF</span><span class="al-chip">.bib</span><span class="al-chip">Markdown</span><span class="al-chip">TXT</span></div></div>
-  <a class="tile d" href="#experimente"><h3 data-i="tE">Veja uma citação<br>ser conferida</h3><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg>
-    <svg class="draw" style="right:-20px;bottom:-34px;width:min(270px,78%)" viewBox="0 0 270 170" aria-hidden="true"><circle cx="196" cy="120" r="66"/><circle cx="196" cy="120" r="48"/><circle cx="196" cy="120" r="30"/><circle cx="196" cy="120" r="5" fill="var(--ink)" stroke="none"/></svg></a>
+<div class="grade" id="grade">
+  <svg class="forma" aria-hidden="true"><path fill-rule="evenodd"/></svg>
+  <div class="w H" data-tile><h1 data-i="h1"><span>Das suas referências</span><br>ao artigo pronto</h1></div>
+  <i class="w f1"></i><i class="w f2"></i><i class="w f3"></i><i class="w f4"></i>
+  <button class="arte" id="nova"><canvas id="arte" aria-hidden="true"></canvas></button>
+  <div class="nota n1"><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z"/></svg><h3 data-i="tF">Sua pasta</h3><p data-i="c1">Tudo o que você já reuniu, em um só lugar.</p></div>
+  <div class="w f5" data-tile data-i="tipos">PDF, .bib, Markdown e TXT</div>
+  <a class="w ir" data-tile href="#experimente"><span data-i="tE">Veja uma citação ser conferida</span><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
+  <p class="texto"><span data-i="lead">O Alet lê a sua pasta, escreve com você em LaTeX e mostra o trecho e a página que sustentam cada citação.</span><br><a href="#como" data-i="nC">Como funciona</a></p>
+  <div class="nota n3"><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg><h3 data-i="t3">Você decide</h3><p data-i="c3">O texto só muda com a sua aprovação.</p></div>
+  <button class="w luz" id="modo" data-tile><svg viewBox="0 0 64 64" aria-hidden="true"><mask id="lua"><path fill="#fff" d="M0 0h64v64H0z"/><circle class="corte" cx="42" cy="22" r="25" fill="#000"/></mask><circle class="disco" cx="32" cy="32" r="30" mask="url(#lua)"/><path class="raios" d="M32 2v7M32 55v7M2 32h7M55 32h7M10.8 10.8l5 5M48.2 48.2l5 5M10.8 53.2l5-5M48.2 15.8l5-5"/></svg><span></span></button>
+  <div class="nota n2"><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M100,56H40A16,16,0,0,0,24,72v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,100,56Zm0,80H40V72h60ZM216,56H156a16,16,0,0,0-16,16v64a16,16,0,0,0,16,16h60v8a32,32,0,0,1-32,32,8,8,0,0,0,0,16,48.05,48.05,0,0,0,48-48V72A16,16,0,0,0,216,56Zm0,80H156V72h60Z"/></svg><h3 data-i="t2">Prova ao lado</h3><p data-i="c2">Cada citação mostra de onde veio, com trecho e página.</p></div>
+</div>
 </div>
 
 <section id="experimente"><div class="pad">
@@ -246,7 +258,7 @@ dialog::backdrop{background:rgba(20,20,20,.45)}dialog p{margin:12px 0 24px;color
   <p class="sample pad" data-i="sample">Texto, autores e fontes deste exemplo são fictícios.</p>
 </section>
 
-<div class="tile how al-night" data-theme="relevo-escuro">
+<div class="tile how al-night" id="como" data-theme="relevo-escuro">
   <h2 style="width:100%" data-i="howH">Você traz as leituras, o Alet cuida dos fios</h2>
   <ol class="steps">
     <li><svg viewBox="0 0 260 132" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path d="M4 40V26q0-8 8-8h38l12 12h72q8 0 8 8v66q0 8-8 8H12q-8 0-8-8z" class="on"/><path d="M20 30V8h100v22M30 18V2h80"/><path d="M160 66h60M206 52l14 14-14 14"/></svg><div><h3 data-i="s1">Escolha sua pasta</h3><p data-i="s1p">PDFs, notas e o seu .bib. Quando a pasta muda, basta sincronizar.</p></div></li>
@@ -255,7 +267,7 @@ dialog::backdrop{background:rgba(20,20,20,.45)}dialog p{margin:12px 0 24px;color
   </ol>
 </div>
 
-<section class="pad">
+<section class="pad" id="aparencia">
   <h2 data-i="lookH">Do jeito que você gosta de ler</h2>
   <p class="lead" data-i="lookL">Escolha uma aparência. Esta página muda junto.</p>
   <fieldset class="al-look" id="look"><legend class="al-cap" data-i="look">Aparência</legend><div class="al-look__list"></div></fieldset>
@@ -265,16 +277,15 @@ dialog::backdrop{background:rgba(20,20,20,.45)}dialog p{margin:12px 0 24px;color
 </div>
 
 
-<button class="al-btn al-btn--main al-btn--circle modo" id="modo"><span class="sol"><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M120,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm72,88a64,64,0,1,1-64-64A64.07,64.07,0,0,1,192,128Zm-16,0a48,48,0,1,0-48,48A48.05,48.05,0,0,0,176,128ZM58.34,69.66A8,8,0,0,0,69.66,58.34l-16-16A8,8,0,0,0,42.34,53.66Zm0,116.68-16,16a8,8,0,0,0,11.32,11.32l16-16a8,8,0,0,0-11.32-11.32ZM192,72a8,8,0,0,0,5.66-2.34l16-16a8,8,0,0,0-11.32-11.32l-16,16A8,8,0,0,0,192,72Zm5.66,114.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32-11.32ZM48,128a8,8,0,0,0-8-8H16a8,8,0,0,0,0,16H40A8,8,0,0,0,48,128Zm80,80a8,8,0,0,0-8,8v24a8,8,0,0,0,16,0V216A8,8,0,0,0,128,208Zm112-88H216a8,8,0,0,0,0,16h24a8,8,0,0,0,0-16Z"/></svg></span><span class="lua"><svg class="al-i" viewBox="0 0 256 256" aria-hidden="true"><path d="M233.54,142.23a8,8,0,0,0-8-2,88.08,88.08,0,0,1-109.8-109.8,8,8,0,0,0-10-10,104.84,104.84,0,0,0-52.91,37A104,104,0,0,0,136,224a103.09,103.09,0,0,0,62.52-20.88,104.84,104.84,0,0,0,37-52.91A8,8,0,0,0,233.54,142.23ZM188.9,190.34A88,88,0,0,1,65.66,67.11a89,89,0,0,1,31.4-26A106,106,0,0,0,96,56,104.11,104.11,0,0,0,200,160a106,106,0,0,0,14.92-1.06A89,89,0,0,1,188.9,190.34Z"/></svg></span></button>
 <script>{
 const $=i=>document.getElementById(i),B=document.body,AP={"suave": [{"--canvas": "#E8E8E8", "--card": "#F4F4F4", "--field": "#FAFAFA", "--control-line": "#767676", "--shadow-raise": "3.6px 3.6px 8.4px #CFCFCF, -3.6px -3.6px 8.4px #FFFFFF", "--shadow-raise-lg": "6px 6px 14.4px #CFCFCF, -6px -6px 14.4px #FFFFFF", "--shadow-inset": "inset 2.4px 2.4px 5.4px #CFCFCF, inset -2.4px -2.4px 5.4px #FFFFFF"}, {"--canvas": "#1C1C1C", "--card": "#262626", "--field": "#202020", "--control-line": "#8C8C8C", "--shadow-raise": "3.6px 3.6px 8.4px #101010, -3.6px -3.6px 8.4px #343434", "--shadow-raise-lg": "6px 6px 14.4px #101010, -6px -6px 14.4px #343434", "--shadow-inset": "inset 2.4px 2.4px 5.4px #101010, inset -2.4px -2.4px 5.4px #343434"}, 14], "relevo": [{"--canvas": "#E8E8E8", "--card": "#E8E8E8", "--field": "#E8E8E8", "--control-line": "#767676", "--shadow-raise": "5.4px 5.4px 12.6px #BCBCBC, -5.4px -5.4px 12.6px #FFFFFF", "--shadow-raise-lg": "9px 9px 21.6px #BCBCBC, -9px -9px 21.6px #FFFFFF", "--shadow-inset": "inset 3.6px 3.6px 8.1px #BCBCBC, inset -3.6px -3.6px 8.1px #FFFFFF"}, {"--canvas": "#222222", "--card": "#222222", "--field": "#222222", "--control-line": "#8C8C8C", "--shadow-raise": "5.4px 5.4px 12.6px #0D0D0D, -5.4px -5.4px 12.6px #343434", "--shadow-raise-lg": "9px 9px 21.6px #0D0D0D, -9px -9px 21.6px #343434", "--shadow-inset": "inset 3.6px 3.6px 8.1px #0D0D0D, inset -3.6px -3.6px 8.1px #343434"}, 16], "puro": [{"--canvas": "#E8E8E8", "--card": "#E8E8E8", "--field": "#E8E8E8", "--control-line": "#76767600", "--shadow-raise": "6px 6px 14px #BCBCBC, -6px -6px 14px #FFFFFF", "--shadow-raise-lg": "10px 10px 24px #BCBCBC, -10px -10px 24px #FFFFFF", "--shadow-inset": "inset 4px 4px 9px #BCBCBC, inset -4px -4px 9px #FFFFFF"}, {"--canvas": "#222222", "--card": "#222222", "--field": "#222222", "--control-line": "#8C8C8C00", "--shadow-raise": "6px 6px 14px #0D0D0D, -6px -6px 14px #343434", "--shadow-raise-lg": "10px 10px 24px #0D0D0D, -10px -10px 24px #343434", "--shadow-inset": "inset 4px 4px 9px #0D0D0D, inset -4px -4px 9px #343434"}, 18]},IC={"globe": "<svg class=\"al-i\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128,24h0A104,104,0,1,0,232,128,104.12,104.12,0,0,0,128,24Zm88,104a87.61,87.61,0,0,1-3.33,24H174.16a157.44,157.44,0,0,0,0-48h38.51A87.61,87.61,0,0,1,216,128ZM102,168H154a115.11,115.11,0,0,1-26,45A115.27,115.27,0,0,1,102,168Zm-3.9-16a140.84,140.84,0,0,1,0-48h59.88a140.84,140.84,0,0,1,0,48ZM40,128a87.61,87.61,0,0,1,3.33-24H81.84a157.44,157.44,0,0,0,0,48H43.33A87.61,87.61,0,0,1,40,128ZM154,88H102a115.11,115.11,0,0,1,26-45A115.27,115.27,0,0,1,154,88Zm52.33,0H170.71a135.28,135.28,0,0,0-22.3-45.6A88.29,88.29,0,0,1,206.37,88ZM107.59,42.4A135.28,135.28,0,0,0,85.29,88H49.63A88.29,88.29,0,0,1,107.59,42.4ZM49.63,168H85.29a135.28,135.28,0,0,0,22.3,45.6A88.29,88.29,0,0,1,49.63,168Zm98.78,45.6a135.28,135.28,0,0,0,22.3-45.6h35.66A88.29,88.29,0,0,1,148.41,213.6Z\"/></svg>", "folder": "<svg class=\"al-i\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z\"/></svg>", "check": "<svg class=\"al-i\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/></svg>", "check-circle": "<svg class=\"al-i\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/></svg>", "warning-circle": "<svg class=\"al-i\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm-8-80V80a8,8,0,0,1,16,0v56a8,8,0,0,1-16,0Zm20,36a12,12,0,1,1-12-12A12,12,0,0,1,140,172Z\"/></svg>"};
-const EN={title:'Alet, home page',try:'Try now',tryS:'Try now',signin:'Sign in',h1:'<span>From your references</span> to the finished paper',tF:'Your folder',tE:'Watch a citation<br>being checked',lead:'Alet reads your folder, writes with you in LaTeX and shows the passage and page behind every citation.',again:'Weave again',demoH:'Tap a citation',demoL:'One of the three does not hold up. Alet finds the mismatch before your reviewers do.',disc:'Discussion',sample:'The text, authors and sources in this example are fictional.',howH:'You bring the reading, Alet keeps the threads',s1:'Choose your folder',s1p:'PDFs, notes and your .bib. When the folder changes, just sync.',ok:'Confirmed',chk:'Needs checking',ret:'Retracted',s2:'Check your references',s2p:'Alet identifies each work and tells you when a field is missing or a paper was retracted.',del:'several studies show',add:'Lima (2023) observed',s3:'Write with evidence',s3p:'Every suggestion arrives as a proposal. The text changes only when you approve it.',lookH:'The way you like to read',lookL:'Choose an appearance. This page changes with it.',look:'Appearance',f1:'Passages from your sources are processed by OpenAI, and whoever runs the service can read them.',f2:'Accounts are created by the person who runs Alet for your group.',dH:'Sign in to Alet',dP:'The sign-in screen will be connected here once the app is live. Accounts are created by the person who runs Alet for your group.',close:'Got it'};
+const EN={title:'Alet, home page',try:'Try now',tryS:'Try now',signin:'Sign in',h1:'<span>From your references</span><br>to the finished paper',tF:'Your folder',tE:'Watch a citation being checked',nD:'Demo',nC:'How it works',nA:'Appearance',tipos:'PDF, .bib, Markdown and TXT',c1:'Everything you have gathered, in one place.',t2:'Proof at hand',c2:'Every citation shows where it came from, with passage and page.',t3:'You decide',c3:'The text changes only with your approval.',lead:'Alet reads your folder, writes with you in LaTeX and shows the passage and page behind every citation.',demoH:'Tap a citation',demoL:'One of the three does not hold up. Alet finds the mismatch before your reviewers do.',disc:'Discussion',sample:'The text, authors and sources in this example are fictional.',howH:'You bring the reading, Alet keeps the threads',s1:'Choose your folder',s1p:'PDFs, notes and your .bib. When the folder changes, just sync.',ok:'Confirmed',chk:'Needs checking',ret:'Retracted',s2:'Check your references',s2p:'Alet identifies each work and tells you when a field is missing or a paper was retracted.',del:'several studies show',add:'Lima (2023) observed',s3:'Write with evidence',s3p:'Every suggestion arrives as a proposal. The text changes only when you approve it.',lookH:'The way you like to read',lookL:'Choose an appearance. This page changes with it.',look:'Appearance',f1:'Passages from your sources are processed by OpenAI, and whoever runs the service can read them.',f2:'Accounts are created by the person who runs Alet for your group.'};
 const PT={title:document.title};document.querySelectorAll('[data-i]').forEach(e=>PT[e.dataset.i]=e.innerHTML);
-const X={pt:{folder:'Minha pasta',page:'p.',abs:'resumo',found:'Trecho encontrado na página',foundA:'Trecho encontrado no resumo',miss:'A fonte diz outra coisa',why:'A página 12 fala em ganho menor. O texto afirma que ele desaparece.',fix:'Corrigir o texto',undo:'Desfazer',fixed:'Texto corrigido e sustentado pela fonte',art:'Fios dispersos se cruzam e se tornam linhas ordenadas de texto',
+const X={pt:{folder:'Minha pasta',page:'p.',abs:'resumo',found:'Trecho encontrado na página',foundA:'Trecho encontrado no resumo',miss:'A fonte diz outra coisa',why:'A página 12 fala em ganho menor. O texto afirma que ele desaparece.',fix:'Corrigir o texto',undo:'Desfazer',fixed:'Texto corrigido e sustentado pela fonte',modo:['Mudar para escuro','Mudar para claro'],art:'Tecer de novo. Fios dispersos se cruzam e se tornam linhas ordenadas de texto',
  t:['O sono favorece a consolidação da memória ',', com efeito moderado em adultos ','. Em idosos, o ganho ',['desaparece','é menor'],' ','.'],
  q:['“as listas aprendidas foram mais lembradas após uma noite de sono”','“efeito moderado e consistente entre os ensaios com adultos”','“entre idosos, o ganho foi menor, embora presente”'],
  l:{suave:['Suave','Cartões claros e sombra leve'],relevo:['Relevo','Superfície única e contorno fino'],puro:['Relevo puro','Só luz e sombra. Contornos mais discretos']}},
-en:{folder:'My folder',page:'p.',abs:'abstract',found:'Passage found on the page',foundA:'Passage found in the abstract',miss:'The source says something else',why:'Page 12 reports a smaller gain. The text claims it disappears.',fix:'Correct the text',undo:'Undo',fixed:'Text corrected and supported by the source',art:'Scattered threads cross and settle into ordered lines of text',
+en:{folder:'My folder',page:'p.',abs:'abstract',found:'Passage found on the page',foundA:'Passage found in the abstract',miss:'The source says something else',why:'Page 12 reports a smaller gain. The text claims it disappears.',fix:'Correct the text',undo:'Undo',fixed:'Text corrected and supported by the source',modo:['Switch to dark','Switch to light'],art:'Weave again. Scattered threads cross and settle into ordered lines of text',
  t:['Sleep supports memory consolidation ',', with a moderate effect in adults ','. In older adults, the gain ',['disappears','is smaller'],' ','.'],
  q:['“learned lists were better remembered after a night of sleep”','“a moderate effect, consistent across trials with adults”','“among older adults, the gain was smaller, though present”'],
  l:{suave:['Soft','Light cards and a gentle shadow'],relevo:['Relief','One surface and a fine outline'],puro:['Pure relief','Light and shadow only. Subtler outlines']}}};
@@ -294,15 +305,27 @@ $('prova').onclick=e=>{if(e.target.id!=='fix')return;fixed=!fixed;demo();$('fix'
 // ---- idioma e aparencia
 const dark=()=>{if(modo!=='sistema')return modo==='escuro';const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
 const looks=()=>{$('look').querySelector('.al-look__list').innerHTML=Object.entries(X[lang].l).map(([k,[n,d]])=>`<label class="al-look__item"><input type="radio" name="ap" id="ap-${k}" value="${k}" ${k===ap?'checked':''}><span class="al-look__art" style="${Object.entries(AP[k][+dark()]).map(([a,b])=>a+':'+b).join(';')};--r:${AP[k][2]}px"><i></i><i></i></span><span class="al-look__name">${n}${IC.check}</span><span class="al-mute" style="font-size:14px;line-height:21px">${d}</span></label>`).join('')};
-const theme=()=>{B.dataset.theme=`${ap}-${dark()?'escuro':'claro'}`;document.querySelectorAll('.al-night').forEach(e=>e.dataset.theme=ap+'-escuro');looks();paint();lamp()};
-const lamp=()=>$('modo').setAttribute('aria-label',lang==='pt'?`Usar modo ${dark()?'claro':'escuro'}`:`Use ${dark()?'light':'dark'} mode`);
+const theme=()=>{B.dataset.theme=`${ap}-${dark()?'escuro':'claro'}`;document.querySelectorAll('.al-night').forEach(e=>e.dataset.theme=ap+'-escuro');document.querySelectorAll('[data-tile]').forEach(e=>e.dataset.theme=B.dataset.theme);looks();paint();luz()};
+const luz=()=>$('modo').querySelector('span').textContent=X[lang].modo[+dark()];
 $('modo').onclick=()=>{modo=dark()?'claro':'escuro';save();theme()};
 const speak=()=>{const d=lang==='pt'?PT:EN;document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=d[e.dataset.i]);document.documentElement.lang=lang==='pt'?'pt-BR':'en';document.title=d.title;
- const l=$('lang');l.textContent=lang==='pt'?'EN':'PT';l.lang=lang==='pt'?'en':'pt-BR';l.setAttribute('aria-label',lang==='pt'?'Read in English':'Ler em português');$('arte').setAttribute('aria-label',X[lang].art);demo();looks();paint();lamp()};
+ const l=$('lang');l.textContent=lang==='pt'?'EN':'PT';l.lang=lang==='pt'?'en':'pt-BR';l.setAttribute('aria-label',lang==='pt'?'Read in English':'Ler em português');$('nova').setAttribute('aria-label',X[lang].art);demo();looks();paint();luz()};
 $('lang').onclick=()=>{lang=lang==='pt'?'en':'pt';save();speak()};
 $('look').onchange=e=>{ap=e.target.value;save();theme();$('ap-'+ap).focus()};
 
 $('dots').innerHTML=Array.from({length:32},(_,i)=>`<circle cx="${10+i%8*32}" cy="${18+(i>>3)*32}" r="${i===21?6:4}" class="${i===21?'bad':i%7===3||i>27?'off':'dot'}"/>`).join('');
+
+// ---- forma: contorno unico dos blocos claros, com cantos arredondados para dentro e para fora
+const forma=()=>{const g=$('grade'),o=g.getBoundingClientRect(),K=[...g.querySelectorAll('.w')].map(e=>e.getBoundingClientRect()).filter(r=>r.width).map(r=>[r.left-o.left,r.top-o.top,r.right-o.left,r.bottom-o.top].map(Math.round));
+ const eixo=i=>[...new Set(K.flatMap(r=>[r[i],r[i+2]]))].sort((a,b)=>a-b),xs=eixo(0),ys=eixo(1),on=(i,j)=>K.some(r=>r[0]<=xs[i]&&r[2]>=xs[i+1]&&r[1]<=ys[j]&&r[3]>=ys[j+1]),E=new Map(),add=(x,y,dx,dy)=>E.set([x,y,dx,dy].join(),[x,y,dx,dy]);
+ for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length-1;j++)if(on(i,j)){on(i,j-1)||add(i,j,1,0);on(i+1,j)||add(i+1,j,0,1);on(i,j+1)||add(i+1,j+1,-1,0);on(i-1,j)||add(i,j+1,0,-1)}
+ // na quina em que dois blocos se tocam, virar a esquerda une os dois
+ const next=([x,y,dx,dy])=>[[dy,-dx],[dx,dy],[-dy,dx]].map(d=>E.get([x+dx,y+dy,...d].join())).find(Boolean);
+ const seen=new Set(),rad=Math.min(28,Math.max(18,o.width/42));let d='';
+ for(const e of E.values()){if(seen.has(e))continue;const c=[];let k=e;do{seen.add(k);const n=next(k);if(n[2]!==k[2])c.push([xs[n[0]],ys[n[1]],k[2]*n[3]-k[3]*n[2]]);k=n}while(k!==e);
+  c.forEach(([x,y,t],i)=>{const a=c.at(i-1),b=c[(i+1)%c.length],la=Math.hypot(a[0]-x,a[1]-y),lb=Math.hypot(b[0]-x,b[1]-y),r=Math.min(rad,la/2,lb/2);d+=`${i?'L':'M'}${x+(a[0]-x)/la*r} ${y+(a[1]-y)/la*r}A${r} ${r} 0 0 ${+(t>0)} ${x+(b[0]-x)/lb*r} ${y+(b[1]-y)/lb*r}`});d+='Z'}
+ g.querySelector('.forma path').setAttribute('d',d)};
+new ResizeObserver(forma).observe($('grade'));
 
 // ---- arte: fios de proveniencia
 const cv=$('arte'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
@@ -311,7 +334,7 @@ const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t
 const mix=(a,b,t)=>a+(b-a)*t;
 const field=r=>{const g=Array.from({length:289},r),at=(x,y)=>g[(y&15)*17+(x&15)];return(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,s=u*u*(3-2*u),q=v*v*(3-2*v);return mix(mix(at(i,j),at(i+1,j),s),mix(at(i,j+1),at(i+1,j+1),s),q)-.5}};
 const ease=t=>t*t*t*(t*(t*6-15)+10);
-const weave=()=>{const r=rnd(seed*7919),n=field(r),N=W<420?18:26,cx0=W*.46,flat=W*.76,cy=H*.5,blue=3+r()*(N-6)|0,
+const weave=()=>{const r=rnd(seed*7919),n=field(r),N=W<260?14:W<420?18:26,cx0=W*.46,flat=W*.76,cy=H*.5,blue=3+r()*(N-6)|0,
  left=Array.from({length:N},(_,i)=>H*(.05+.9*(i+r()*.8)/N));for(let i=N-1;i;i--){const j=Math.max(0,i-(r()*7|0));[left[i],left[j]]=[left[j],left[i]]}
  return left.map((yl,i)=>{const end=W*(i%7===6?.62+r()*.14:.84+r()*.09),knot=cy+(i-N/2)*1.7,yr=H*(.18+.64*i/(N-1)),p=[];
   for(let j=0;j<=90;j++){const x=mix(-4,Math.max(end,flat),j/90);if(x>end&&x>flat)break;const y=x<cx0?mix(yl+n(x/110,yl/80)*46,knot,ease(Math.max(0,x/cx0))):mix(knot,yr,ease(Math.min(1,(x-cx0)/(flat-cx0))));p.push([x,y])}
